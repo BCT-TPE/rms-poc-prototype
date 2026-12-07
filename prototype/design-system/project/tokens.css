@@ -1,0 +1,181 @@
+/* =====================================================================
+   RMS POC · design tokens
+   One component set (components/bundle.css), three looks in the top-bar switch:
+     Maurices RMS (default)  – [data-theme="brand"] colours + html[data-look="rms"] shapes
+                               (the look block is at the end of bundle.css)
+     Maurices web            – [data-theme="brand"] only
+     iFix                    – [data-theme="ifix"]
+   The design system (README.md, tokens.json) documents Maurices RMS. The other two stay
+   for comparison until the theme is confirmed with Masood / Karthik.
+   Pages use var(--…) only. Add a value here before using it.
+   ===================================================================== */
+
+:root {
+  /* ---- Type scale (dense data-entry UI) ---- */
+  --text-xs: 12px;   /* labels, table headers, hints, tags */
+  --text-sm: 13px;   /* body, inputs, table cells */
+  --text-md: 14px;   /* card titles, buttons */
+  --text-lg: 16px;   /* section titles */
+  --text-xl: 20px;   /* dialog titles, big numbers */
+  --text-2xl: 24px;  /* page H1 */
+
+  --leading-tight: 1.25;
+  --leading: 1.45;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --tracking-caps: 0.08em;
+
+  /* ---- Spacing (4px base) ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* ---- Sizes ---- */
+  --control-h: 32px;       /* inputs, selects, buttons */
+  --control-h-sm: 26px;    /* small buttons, tags in tables */
+  --row-h: 34px;           /* table rows */
+  --textarea-h: 88px;      /* fixed, no resize */
+  --sidebar-w: 232px;
+  --topbar-h: 48px;
+  --rail-w: 264px;
+  --actionbar-h: 56px;
+  --content-max: 1208px;
+  --focus-ring-w: 2px;
+
+  /* ---- Font stacks ---- */
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* ---- Status colours (shared by both themes, never used as brand) ---- */
+  --color-success: #1d6b3a;      /* 6.6:1 on white */
+  --color-success-tint: #e8f4ec;
+  --color-warning: #8a5300;      /* 5.9:1 on white */
+  --color-warning-tint: #fdf3e1;
+  --color-warning-border: #f0d9a8;
+  --color-danger: #b42318;       /* 6.5:1 on white */
+  --color-danger-tint: #fdecea;
+  --color-danger-border: #f4c7c3;
+  --color-info: #2f5a8f;         /* 6.9:1 on white */
+  --color-info-tint: #edf3fa;
+  --color-info-border: #c9d9ec;
+
+  /* "auto" = system default value the user can override (spec §5.2) */
+  --color-auto: #2f5a8f;
+  --color-auto-tint: #edf3fa;
+  --color-edited: #6a4c00;
+  --color-edited-tint: #fbf1d6;
+
+  --duration-fast: 120ms;
+  --duration: 180ms;
+  --ease: cubic-bezier(.2,.7,.2,1);
+}
+
+/* ---------------------------------------------------------------------
+   Theme A · iFix (default) — keeps iFix's plum sidebar + crimson actions,
+   flattened gradients and corrected contrast (see CHANGELOG).
+   --------------------------------------------------------------------- */
+:root,
+[data-theme="ifix"] {
+  --font-sans: Inter, "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;   /* page H1 only */
+
+  --color-bg: #f6f4f1;
+  --color-surface: #ffffff;
+  --color-surface-2: #faf8f6;
+  --color-border: #e6e1dc;
+  --color-border-strong: #cdc6bf;
+  --color-text: #1d1a20;
+  --color-text-2: #4f4954;
+  --color-text-3: #6b6570;          /* 5.5:1 on white */
+  --color-disabled-bg: #f1eeeb;
+  --color-disabled-text: #8f8992;
+
+  --color-primary: #9e2246;         /* 8.0:1 with white */
+  --color-primary-hover: #861b3b;
+  --color-on-primary: #ffffff;
+  --color-link: #9e2246;
+  --color-focus: #c2491d;
+  --color-accent-tint: #fbeef1;     /* selected rows, active tab */
+  --color-accent-border: #efc7d1;
+  --color-eyebrow: #b23f14;         /* 5.3:1 on --color-bg */
+
+  --nav-bg: #22182f;
+  --nav-bg-2: #3a1f3a;              /* bottom of sidebar */
+  --nav-text: #f3eef5;
+  --nav-text-2: #c9bccd;
+  --nav-hover-bg: color-mix(in srgb, #ffffff 8%, transparent);
+  --nav-active-bg: color-mix(in srgb, #ffffff 14%, transparent);
+  --nav-active-text: #ffffff;
+  --nav-active-bar: #f07a5a;
+  --nav-border: color-mix(in srgb, #ffffff 12%, transparent);
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 1px 2px rgba(34, 24, 47, .06);
+  --shadow-pop: 0 8px 24px rgba(34, 24, 47, .16), 0 1px 3px rgba(34, 24, 47, .08);
+
+  --eyebrow-transform: uppercase;
+  --h1-font: var(--font-display);
+  --h1-weight: var(--weight-regular);
+}
+
+/* ---------------------------------------------------------------------
+   Theme B · Brand (PROPOSAL) — maurices.com palette:
+   charcoal neutrals, spruce #004F59 for actions, azure tints for selection.
+   azure-500 #55BAB7 fails contrast (2.3:1) → never used for text or fills.
+   Gibson is an Adobe font (licence TBC); falls back to Segoe UI / Arial.
+   --------------------------------------------------------------------- */
+[data-theme="brand"] {
+  --font-sans: "canada-type-gibson", "Source Sans 3", "Segoe UI", system-ui, Arial, sans-serif;
+  --font-display: var(--font-sans);
+
+  --color-bg: #f5f5f6;              /* charcoal-25 */
+  --color-surface: #ffffff;
+  --color-surface-2: #fbfbfb;       /* charcoal-10 */
+  --color-border: #d9d9d9;          /* charcoal-100 */
+  --color-border-strong: #b3b3b3;   /* charcoal-200 */
+  --color-text: #1a1a1a;            /* charcoal-800 */
+  --color-text-2: #414042;          /* charcoal-500 */
+  --color-text-3: #676668;          /* charcoal-400, 5.7:1 */
+  --color-disabled-bg: #ececec;
+  --color-disabled-text: #8d8c8e;
+
+  --color-primary: #004f59;         /* spruce-500, 9.3:1 with white */
+  --color-primary-hover: #003f47;   /* spruce-600 */
+  --color-on-primary: #ffffff;
+  --color-link: #004f59;
+  --color-focus: #33727a;           /* spruce-400 */
+  --color-accent-tint: #eef8f8;     /* azure-50 */
+  --color-accent-border: #bbe3e2;   /* azure-200 */
+  --color-eyebrow: #004f59;
+
+  --nav-bg: #ffffff;
+  --nav-bg-2: #ffffff;
+  --nav-text: #1a1a1a;
+  --nav-text-2: #676668;
+  --nav-hover-bg: #f5f5f6;
+  --nav-active-bg: #eef8f8;         /* azure-50 */
+  --nav-active-text: #004f59;
+  --nav-active-bar: #004f59;
+  --nav-border: #d9d9d9;
+
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-pill: 999px;
+
+  --shadow-card: none;
+  --shadow-pop: 0 6px 20px rgba(26, 26, 26, .14), 0 1px 2px rgba(26, 26, 26, .08);
+
+  --eyebrow-transform: lowercase;
+  --h1-font: var(--font-sans);
+  --h1-weight: var(--weight-semibold);
+}

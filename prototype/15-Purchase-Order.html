@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="brand" data-look="rms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>15 · New purchase order — RMS Workspace POC</title>
+<link rel="stylesheet" href="design-system/project/tokens.css?v=3">
+<link rel="stylesheet" href="design-system/project/components/bundle.css?v=3">
+<script src="assets/theme-boot.js?v=1"></script>
+<style>
+  /* Page layout only — components live in design-system/project/components/bundle.css */
+  html[data-look="rms"] .po-table th:not(.size):not(.w-rm), html[data-look="rms"] .po-table td:not(.size):not(.w-rm) { padding: 0 var(--space-2); } /* Manrope is wider: tighter cells so 1440 needs no sideways scroll */
+  html[data-look="rms"] .po-table th:first-child:not(.size), html[data-look="rms"] .po-table td:first-child:not(.size) { padding-left: 14px; } /* same weight as the rule above, placed after it */
+  html[data-look="rms"] .po-line-meta { margin-right: var(--space-2); }
+  .po-cols { display: grid; grid-template-columns: minmax(0, 1fr) var(--rail-w); gap: var(--space-4); align-items: start; }
+  .po-title { display: flex; align-items: center; gap: var(--space-3); }
+  .po-section { scroll-margin-top: calc(var(--topbar-h) + var(--space-4)); }
+  .po-section .rms-card-body { padding-bottom: var(--space-2); }
+  .po-add { display: flex; align-items: center; gap: var(--space-3); }
+  .po-add .rms-combo { width: 340px; }
+  .po-add-hint { font-size: var(--text-xs); color: var(--color-text-3); }
+  .po-line { border: 1px solid var(--color-border); border-radius: var(--radius-md); margin-top: var(--space-3); }
+  .po-line-head { display: flex; align-items: center; gap: var(--space-3); min-height: 48px; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--color-border); background: var(--color-surface-2); border-radius: var(--radius-md) var(--radius-md) 0 0; }
+  .po-line-name { flex: 1; min-width: 0; }
+  .po-line-name strong { font-size: var(--text-sm); }
+  .po-line-meta { font-size: var(--text-xs); color: var(--color-text-3); white-space: nowrap; }
+  .po-pi { display: flex; align-items: center; gap: var(--space-2); margin-bottom: var(--space-3); font-size: var(--text-xs); } /* own row above the pack grid (C-30) */
+  .po-pi .rms-select { width: 138px; height: var(--control-h-sm); } /* same as cell inputs (review 2026-12-07) */
+  .po-pi-label { color: var(--color-text-2); font-weight: var(--weight-medium); white-space: nowrap; }
+  .po-pi-why { color: var(--color-text-3); white-space: nowrap; }
+  .po-line-body { padding: var(--space-3); }
+  .po-scroll { overflow-x: auto; }
+  .po-table th.size, .po-table td.size { width: 48px; min-width: 48px; padding: 0 3px; text-align: center; }
+  .po-table td.size .rms-cell-input { text-align: center; padding: 0 2px; }
+  .po-table td.na { color: var(--color-text-3); text-align: center; }
+  .po-table th.w-pack, .po-table td.w-pack { width: 64px; }
+  .po-table td.w-col { min-width: 138px; }
+  .po-table td.w-col .rms-select, .po-table td.w-ins .rms-select { height: var(--control-h-sm); font-size: var(--text-sm); } /* same as cell inputs (review 2026-12-07) */
+  .po-table th.w-num, .po-table td.w-num { width: 76px; text-align: right; }
+  .po-table td.w-qty { width: 76px; }
+  .po-table th.w-rm, .po-table td.w-rm { width: 36px; padding: 0 2px; }
+  .po-line-foot { display: flex; align-items: center; gap: var(--space-4); padding-top: var(--space-2); }
+  .po-line-foot .po-sum { margin-left: auto; font-size: var(--text-xs); color: var(--color-text-2); }
+  .po-line-foot .po-sum strong { color: var(--color-text); font-variant-numeric: tabular-nums; }
+  .po-line-msg { min-height: 18px; font-size: var(--text-xs); color: var(--color-danger); padding-top: 2px; }
+  .po-bulk-top { display: flex; align-items: flex-end; gap: var(--space-4); margin-bottom: var(--space-3); }
+  .po-bulk-top .rms-field { width: 180px; }
+  .po-bulk-top .rms-msg { display: none; }
+  .po-mini-title { margin: 0 0 var(--space-2); font-size: var(--text-xs); font-weight: var(--weight-semibold); color: var(--color-text-2); }
+  .po-mini-title span { font-weight: var(--weight-regular); color: var(--color-text-3); }
+  .po-colours { width: 420px; }
+  .po-block + .po-block { margin-top: var(--space-4); }
+  .po-frame { border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; }
+  .po-frame .po-scroll { border-radius: var(--radius-md); }
+  .po-totals td:first-child { width: 160px; }
+  .po-compare { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-4); margin-top: var(--space-4); }
+  .po-diff { height: var(--control-h); display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); }
+  .po-diff svg { width: 16px; height: 16px; }
+  .po-diff.is-ok { color: var(--color-success); }
+  .po-diff.is-off { color: var(--color-warning); }
+  .po-approve { margin-top: var(--space-2); padding: var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+  .po-approve-row { display: flex; align-items: center; gap: var(--space-4); font-size: var(--text-sm); }
+  .po-approve-row dl { display: flex; gap: var(--space-6); margin: 0; }
+  .po-approve-row dt { font-size: var(--text-xs); color: var(--color-text-3); }
+  .po-approve-row dd { margin: 0; font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }
+  .po-approve-row .rms-badge { margin-left: auto; }
+  .po-route { margin-top: var(--space-3); display: grid; gap: var(--space-3); }
+  .po-route-to { display: flex; align-items: center; gap: var(--space-5); }
+  .po-rail { position: sticky; top: calc(var(--topbar-h) + var(--space-4)); }
+  .po-steps { list-style: none; margin: 0; padding: var(--space-2); }
+  .po-steps a { display: flex; align-items: center; gap: var(--space-2); height: 32px; padding: 0 var(--space-2); border-radius: var(--radius-sm); color: var(--color-text); text-decoration: none; font-size: var(--text-sm); }
+  .po-steps a:hover { background: var(--color-surface-2); }
+  .po-step-state { margin-left: auto; font-size: var(--text-xs); color: var(--color-text-3); white-space: nowrap; }
+  .po-step-state.is-done { color: var(--color-success); }
+  .po-step-state.is-error { color: var(--color-danger); font-weight: var(--weight-semibold); }
+  .po-step-state svg { width: 14px; height: 14px; vertical-align: -2px; }
+  .po-figures { display: grid; grid-template-columns: 1fr auto; gap: 6px var(--space-3); margin: 0; padding: var(--space-3) var(--space-4); border-top: 1px solid var(--color-border); font-size: var(--text-xs); }
+  .po-figures dt { color: var(--color-text-3); }
+  .po-figures dd { margin: 0; text-align: right; font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }
+  .po-rail-note { padding: var(--space-3) var(--space-4); border-top: 1px solid var(--color-border); font-size: var(--text-xs); color: var(--color-text-3); }
+  .po-rail-note p { margin: 0 0 6px; } .po-rail-note p:last-child { margin: 0; }
+  .po-neg { color: var(--color-danger); }
+  .po-done-head { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; margin: var(--space-4) 0 var(--space-3); }
+  .po-done-meta { font-size: var(--text-xs); color: var(--color-text-3); }
+  .po-foot-note { margin-right: auto; font-size: var(--text-xs); color: var(--color-text-3); align-self: center; }
+</style>
+</head>
+<body>
+<div class="rms-app">
+  <aside class="rms-side" id="rms-side"></aside>
+  <div class="rms-main">
+    <header class="rms-top" id="rms-top"></header>
+
+    <main class="rms-content">
+      <div class="rms-page-head">
+        <div>
+          <div class="rms-eyebrow">Product Ops workspace</div>
+          <div class="po-title">
+            <h1 class="rms-h1">New purchase order</h1>
+            <span class="rms-copy" id="poNoChip"></span>
+            <span class="rms-badge" id="poStatus">Draft</span>
+          </div>
+        </div>
+        <div class="rms-page-actions">
+          <button type="button" class="rms-btn" id="fillDemo">Fill sample order form</button>
+        </div>
+      </div>
+
+      <div class="po-cols">
+        <form id="poForm" novalidate autocomplete="off">
+
+          <!-- 1 · PO header (BRD 7.2 · PO-1 … PO-6) -->
+          <section class="rms-card po-section" id="sec-1" aria-labelledby="sec-1-t">
+            <div class="rms-card-head"><span class="rms-card-step">1</span><h2 class="rms-card-title" id="sec-1-t">PO header</h2><span class="rms-card-meta">Saved with the lines, not on its own</span></div>
+            <div class="rms-card-body rms-grid">
+              <div class="rms-subhead">Order</div>
+              <div class="rms-field rms-col-6" data-f="supplier">
+                <div class="rms-label-row"><label class="rms-label" for="supplier">Supplier<span class="rms-req">*</span></label><span id="supplierTerms"></span></div>
+                <div class="rms-combo">
+                  <span class="rms-combo-icon" data-icon="search"></span>
+                  <input class="rms-input" id="supplier" role="combobox" aria-expanded="false" aria-controls="supplierList" aria-autocomplete="list" placeholder="Number or name">
+                  <ul class="rms-listbox" id="supplierList" role="listbox" hidden></ul>
+                </div>
+                <div class="rms-msg"></div>
+              </div>
+              <div class="rms-field rms-col-3" data-f="poType">
+                <div class="rms-label-row"><label class="rms-label" for="poType">PO type<span class="rms-req">*</span></label></div>
+                <select class="rms-select" id="poType" required></select>
+                <div class="rms-msg"></div>
+              </div>
+              <div class="rms-field rms-col-3" data-f="dept">
+                <div class="rms-label-row"><label class="rms-label" for="dept">Department<span class="rms-req">*</span></label></div>
+                <select class="rms-select" id="dept" required></select>
+                <div class="rms-msg"></div>
+              </div>
+
+              <div class="rms-subhead">Dates &amp; location</div>
+              <div class="rms-field rms-col-3" data-f="notBefore">
+                <div class="rms-label-row"><label class="rms-label" for="notBefore">Not before<span class="rms-req">*</span></label></div>
+                <input class="rms-input" id="notBefore">
+                <div class="rms-msg"></div>
+              </div>
+              <div class="rms-field rms-col-3" data-f="notAfter">
+                <div class="rms-label-row"><label class="rms-label" for="notAfter">Not after<span class="rms-req">*</span></label></div>
+                <input class="rms-input" id="notAfter">
+                <div class="rms-msg"></div>
+              </div>
+              <div class="rms-field rms-col-3" data-f="otbEow">
+                <div class="rms-label-row"><label class="rms-label" for="otbEow">OTB end of week<span class="rms-req">*</span></label></div>
+                <input class="rms-input" id="otbEow" data-auto>
+                <div class="rms-msg"></div>
+              </div>
+              <div class="rms-field rms-col-3" data-f="location">
+                <div class="rms-label-row"><label class="rms-label" for="location">Location<span class="rms-req">*</span></label></div>
+                <input class="rms-input num" id="location" inputmode="numeric" data-auto>
+                <div class="rms-msg"></div>
+              </div>
+
+              <div class="rms-subhead">Shipping</div>
+              <div class="rms-field rms-col-6" data-f="purchaseType">
+                <div class="rms-label-row"><label class="rms-label" for="purchaseType">Purchase type<span class="rms-req">*</span></label></div>
+                <select class="rms-select" id="purchaseType" required></select>
+                <div class="rms-msg"></div>
+              </div>
+              <div class="rms-field rms-col-6" data-f="shipMethod">
+                <div class="rms-label-row"><label class="rms-label" for="shipMethod">Shipping method<span class="rms-req">*</span></label></div>
+                <select class="rms-select" id="shipMethod" required></select>
+                <div class="rms-msg"></div>
+              </div>
+
+              <div class="rms-subhead">Attributes</div>
+              <div class="rms-field rms-col-6" data-f="factory">
+                <div class="rms-label-row"><label class="rms-label" for="factory">Factory<span class="rms-req">*</span></label></div>
+                <select class="rms-select" id="factory" required></select>
+                <div class="rms-msg"></div>
+              </div>
+              <div class="rms-field rms-col-6" data-f="dischargePort">
+                <div class="rms-label-row"><label class="rms-label" for="dischargePort">Discharge port<span class="rms-req">*</span></label></div>
+                <input class="rms-input" id="dischargePort" data-auto>
+                <div class="rms-msg"></div>
+              </div>
+              <div class="rms-field rms-col-6" data-f="ladingPort" data-ddp hidden>
+                <div class="rms-label-row"><label class="rms-label" for="ladingPort">Lading port<span class="rms-req">*</span></label><span class="rms-tag rms-tag--ddp">DDP</span></div>
+                <select class="rms-select" id="ladingPort" required></select>
+                <div class="rms-msg"></div>
+              </div>
+              <div class="rms-field rms-col-6" data-f="agent" data-ddp hidden>
+                <div class="rms-label-row"><label class="rms-label" for="agent">Agent<span class="rms-req">*</span></label></div>
+                <input class="rms-input" id="agent" data-auto>
+                <div class="rms-msg"></div>
+              </div>
+
+              <div class="rms-subhead">Additional PO info</div>
+              <div class="rms-field rms-col-4" data-f="needDate">
+                <div class="rms-label-row"><label class="rms-label" for="needDate">Supplier needed date<span class="rms-req">*</span></label></div>
+                <input class="rms-input" id="needDate">
+                <div class="rms-msg">Differs by area</div>
+              </div>
+              <div class="rms-field rms-col-8" data-f="instructions">
+                <div class="rms-label-row"><label class="rms-label" for="instructions">Supplier instructions</label></div>
+                <textarea class="rms-textarea" id="instructions" maxlength="600" data-auto></textarea>
+                <div class="rms-msg"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2 · Pre-packs (BRD 7.3 · PP-1 … PP-5) -->
+          <section class="rms-card po-section" id="sec-2" aria-labelledby="sec-2-t">
+            <div class="rms-card-head"><span class="rms-card-step">2</span><h2 class="rms-card-title" id="sec-2-t">Pre-packs</h2><span class="rms-card-meta">Units per size, as on the Order Form</span></div>
+            <div class="rms-card-body">
+              <div class="po-add">
+                <div class="rms-combo">
+                  <span class="rms-combo-icon" data-icon="plus"></span>
+                  <input class="rms-input" id="ppAdd" role="combobox" aria-expanded="false" aria-controls="ppList" aria-autocomplete="list" placeholder="Add style (number or description)" aria-label="Add style to pre-packs">
+                  <ul class="rms-listbox" id="ppList" role="listbox" hidden></ul>
+                </div>
+                <span class="po-add-hint">Each style gets its own pack grid. Pack numbers are assigned automatically.</span>
+              </div>
+              <div id="ppLines"></div>
+            </div>
+          </section>
+
+          <!-- 3 · Bulk (BRD 7.4 · BK-1 … BK-4) -->
+          <section class="rms-card po-section" id="sec-3" aria-labelledby="sec-3-t">
+            <div class="rms-card-head"><span class="rms-card-step">3</span><h2 class="rms-card-title" id="sec-3-t">Bulk</h2><span class="rms-card-meta">Spread a total across colours and sizes</span></div>
+            <div class="rms-card-body">
+              <div class="po-add">
+                <div class="rms-combo">
+                  <span class="rms-combo-icon" data-icon="plus"></span>
+                  <input class="rms-input" id="bkAdd" role="combobox" aria-expanded="false" aria-controls="bkList" aria-autocomplete="list" placeholder="Add style (number or description)" aria-label="Add style to bulk">
+                  <ul class="rms-listbox" id="bkList" role="listbox" hidden></ul>
+                </div>
+                <span class="po-add-hint">Sizes show in worksheet order, not alphabetical.</span>
+              </div>
+              <div id="bkLines"></div>
+            </div>
+          </section>
+
+          <!-- 4 · Totals & approval (BRD 7.5 · AP-1 … AP-3) -->
+          <section class="rms-card po-section" id="sec-4" aria-labelledby="sec-4-t">
+            <div class="rms-card-head"><span class="rms-card-step">4</span><h2 class="rms-card-title" id="sec-4-t">Totals &amp; approval</h2><span class="rms-card-meta">Recalculated as you type</span></div>
+            <div class="rms-card-body">
+              <div class="po-frame">
+                <table class="rms-table po-totals" id="totals"></table>
+              </div>
+              <div class="po-compare">
+                <div class="rms-field rms-col-4" data-f="wsRetail">
+                  <div class="rms-label-row"><label class="rms-label" for="wsRetail">Worksheet total retail</label></div>
+                  <div class="rms-affix"><input class="rms-input num" id="wsRetail" inputmode="decimal"><span class="rms-affix-unit">USD</span></div>
+                  <div class="rms-msg">From the PO worksheet</div>
+                </div>
+                <div class="rms-col-8">
+                  <div class="rms-label-row"><span class="rms-label">Check</span></div>
+                  <div class="po-diff" id="wsDiff" aria-live="polite"></div>
+                </div>
+              </div>
+              <div class="po-approve" id="approveBox"></div>
+            </div>
+          </section>
+        </form>
+
+        <aside class="po-rail" aria-label="PO summary">
+          <div class="rms-card">
+            <div class="rms-card-head"><h2 class="rms-card-title">PO summary</h2></div>
+            <ol class="po-steps" id="steps"></ol>
+            <dl class="po-figures">
+              <dt>Units</dt><dd id="figUnits">0</dd>
+              <dt>Cost</dt><dd id="figCost">$0.00</dd>
+              <dt>Retail</dt><dd id="figRetail">$0.00</dd>
+              <dt>Markup</dt><dd id="figMarkup">—</dd>
+              <dt>Approval</dt><dd id="figLimit">—</dd>
+            </dl>
+            <div class="po-rail-note">
+              <p><span class="rms-kbd">Ctrl</span> <span class="rms-kbd">Enter</span> submits. Dates accept MMDDYY, e.g. <span class="rms-mono">120926</span>. <span class="rms-kbd">Alt</span> <span class="rms-kbd">↓</span> opens the calendar.</p>
+              <p><span class="rms-tag rms-tag--tbc">sample</span> PO types, factories, instructions, the approval limit and the number format are sample data. Real values TBC.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="rms-actionbar">
+      <div class="rms-actionbar-status" id="draftStatus">New draft</div>
+      <div class="rms-actionbar-right">
+        <div class="rms-issues" id="issues" aria-live="polite"></div>
+        <button type="button" class="rms-btn rms-btn--primary" id="submitBtn">Submit &amp; approve</button>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<dialog class="rms-dialog" id="doneDialog" aria-labelledby="doneTitle">
+  <div class="rms-dialog-head">
+    <h2 class="rms-dialog-title" id="doneTitle"></h2>
+    <button type="button" class="rms-x" data-close aria-label="Close" data-icon="x"></button>
+  </div>
+  <div class="rms-dialog-body" id="doneBody"></div>
+  <div class="rms-dialog-foot">
+    <span class="po-foot-note">Simulated · nothing is written to RMS 19</span>
+    <button type="button" class="rms-btn" aria-disabled="true" data-tip="AP-5 (Should) · not in this batch">Save PO copies</button>
+    <button type="button" class="rms-btn rms-btn--primary" id="anotherBtn">Create another PO</button>
+  </div>
+</dialog>
+
+<dialog class="rms-dialog" id="discardDialog" style="width:420px" aria-labelledby="discardTitle">
+  <div class="rms-dialog-head">
+    <h2 class="rms-dialog-title" id="discardTitle">Discard this PO draft?</h2>
+    <button type="button" class="rms-x" data-close aria-label="Close" data-icon="x"></button>
+  </div>
+  <div class="rms-dialog-body">The header and all lines will be cleared. The PO number is kept for the next draft.</div>
+  <div class="rms-dialog-foot">
+    <button type="button" class="rms-btn" data-close>Cancel</button>
+    <button type="button" class="rms-btn rms-btn--primary" id="discardYes">Discard draft</button>
+  </div>
+</dialog>
+
+<script src="assets/shell.js?v=8"></script>
+<script src="assets/data.js?v=3"></script>
+<script src="assets/datepicker.js?v=2"></script>
+<script src="assets/purchase-order.js?v=10"></script>
+</body>
+</html>

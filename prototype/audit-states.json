@@ -1,0 +1,140 @@
+{
+  "base": "",
+  "states": [
+    {
+      "name": "components",
+      "url": "00-Components.html"
+    },
+    {
+      "name": "components-mweb",
+      "url": "00-Components.html",
+      "open": "(document.querySelector('[data-theme-btn=brand]').click(), 1)"
+    },
+    {
+      "name": "style-empty",
+      "url": "14-Create-Style.html"
+    },
+    {
+      "name": "style-errors",
+      "url": "14-Create-Style.html",
+      "open": "(document.getElementById('submitBtn').click(), new Promise(r => setTimeout(r, 600)))"
+    },
+    {
+      "name": "style-filled",
+      "url": "14-Create-Style.html",
+      "open": "(document.getElementById('fillDemo').click(), 1)"
+    },
+    {
+      "name": "style-filled-mweb",
+      "url": "14-Create-Style.html",
+      "open": "(document.querySelector('[data-theme-btn=brand]').click(), document.getElementById('fillDemo').click(), 1)"
+    },
+    {
+      "name": "style-done",
+      "url": "14-Create-Style.html",
+      "open": "(document.getElementById('fillDemo').click(), document.getElementById('submitBtn').click(), new Promise(r => setTimeout(r, 1300)))"
+    },
+    {
+      "name": "po-empty",
+      "url": "15-Purchase-Order.html"
+    },
+    {
+      "name": "po-errors",
+      "url": "15-Purchase-Order.html",
+      "open": "(document.getElementById('submitBtn').click(), new Promise(r => setTimeout(r, 600)))"
+    },
+    {
+      "name": "po-filled",
+      "url": "15-Purchase-Order.html",
+      "open": "(document.getElementById('fillDemo').click(), 1)"
+    },
+    {
+      "name": "po-filled-mweb",
+      "url": "15-Purchase-Order.html",
+      "open": "(document.querySelector('[data-theme-btn=brand]').click(), document.getElementById('fillDemo').click(), 1)"
+    },
+    {
+      "name": "po-calendar",
+      "url": "15-Purchase-Order.html",
+      "open": "(document.getElementById('fillDemo').click(), document.querySelector('#notAfter').closest('.rms-date').querySelector('.rms-date-btn').click(), 1)"
+    },
+    {
+      "name": "po-over-limit",
+      "url": "15-Purchase-Order.html",
+      "open": "(document.getElementById('fillDemo').click(), (i => { i.value = '200'; i.dispatchEvent(new Event('input', { bubbles: true })); })(document.querySelector('[data-pack=\"0-0\"] [data-k=qty]')), document.getElementById('sec-4').scrollIntoView(), 1)"
+    },
+    {
+      "name": "po-done-approved",
+      "url": "15-Purchase-Order.html",
+      "open": "(document.getElementById('fillDemo').click(), document.getElementById('submitBtn').click(), new Promise(r => setTimeout(r, 1300)))"
+    },
+    {
+      "name": "po-done-pending",
+      "url": "15-Purchase-Order.html",
+      "open": "(document.getElementById('fillDemo').click(), (i => { i.value = '200'; i.dispatchEvent(new Event('input', { bubbles: true })); })(document.querySelector('[data-pack=\"0-0\"] [data-k=qty]')), document.getElementById('submitBtn').click(), new Promise(r => setTimeout(r, 1300)))"
+    },
+    {
+      "name": "components-ifix",
+      "url": "00-Components.html",
+      "open": "(document.querySelector('[data-theme-btn=ifix]').click(), 1)"
+    },
+    {
+      "name": "style-filled-ifix",
+      "url": "14-Create-Style.html",
+      "open": "(document.querySelector('[data-theme-btn=ifix]').click(), document.getElementById('fillDemo').click(), 1)"
+    },
+    {
+      "name": "po-filled-ifix",
+      "url": "15-Purchase-Order.html",
+      "open": "(document.querySelector('[data-theme-btn=ifix]').click(), document.getElementById('fillDemo').click(), 1)"
+    },
+    {
+      "name": "home",
+      "url": "01-Home.html"
+    },
+    {
+      "name": "hierarchy",
+      "url": "02-Merchandise-Hierarchy.html"
+    },
+    {
+      "name": "hierarchy-dept",
+      "url": "02-Merchandise-Hierarchy.html?node=d279"
+    },
+    {
+      "name": "search",
+      "url": "08-Item-Search.html"
+    },
+    {
+      "name": "search-sku-none",
+      "url": "08-Item-Search.html",
+      "open": "(document.querySelector('[data-level=sku]').click(), document.getElementById('q').value='zzz', document.getElementById('q').dispatchEvent(new Event('input')), new Promise(r => setTimeout(r, 400)))"
+    },
+    {
+      "name": "ai-audit",
+      "url": "13-AI-Audit.html"
+    },
+    {
+      "name": "ai-audit-detail",
+      "url": "13-AI-Audit.html",
+      "open": "(document.querySelector('#table tr[data-i]').click(), new Promise(r => setTimeout(r, 400)))"
+    },
+    {
+      "name": "approvals",
+      "url": "16-Approvals.html"
+    },
+    {
+      "name": "approvals-review-errors",
+      "url": "16-Approvals.html",
+      "open": "(document.querySelector('[data-open]').click(), document.getElementById('decideBtn').click(), new Promise(r => setTimeout(r, 400)))"
+    },
+    {
+      "name": "approvals-decided",
+      "url": "16-Approvals.html?tab=done"
+    },
+    {
+      "name": "style-ai",
+      "url": "14-Create-Style.html",
+      "open": "(document.getElementById('fillDemo').click(), document.getElementById('aiSuggest').click(), new Promise(r => setTimeout(r, 400)))"
+    }
+  ]
+}

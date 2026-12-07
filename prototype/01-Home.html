@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="brand" data-look="rms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>01 · Home — RMS Workspace POC</title>
+<link rel="stylesheet" href="design-system/project/tokens.css?v=3">
+<link rel="stylesheet" href="design-system/project/components/bundle.css?v=3">
+<script src="assets/theme-boot.js?v=1"></script>
+<style>
+  /* Page layout only — components live in design-system/project/components/bundle.css */
+  .hm-start { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); margin-bottom: var(--space-4); }
+  .hm-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+  html .hm-cols > .rms-card + .rms-card, html[data-look] .hm-cols > .rms-card + .rms-card { margin-top: 0; }  /* side by side: no stacked-card gap */
+  .hm-draft { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-5); border-bottom: 1px solid var(--color-divider, var(--color-border)); }
+  .hm-draft:last-child { border-bottom: 0; }
+  .hm-draft div { flex: 1; min-width: 0; }
+  .hm-draft strong { display: block; font-size: var(--text-md); font-weight: var(--weight-semibold); }
+  .hm-draft span { font-size: var(--text-xs); color: var(--color-text-3); }
+</style>
+</head>
+<body>
+<div class="rms-app">
+  <aside class="rms-side" id="rms-side"></aside>
+
+  <div class="rms-main">
+    <header class="rms-top" id="rms-top"></header>
+
+    <main class="rms-content">
+      <div class="rms-page-head">
+        <div>
+          <div class="rms-eyebrow">Product Ops workspace</div>
+          <h1 class="rms-h1" id="hello">Good morning, Jen</h1>
+        </div>
+      </div>
+
+      <!-- Demo-flow entry (C-33): the iFix Home had maintenance actions only -->
+      <div class="hm-start">
+        <a class="rms-start" href="14-Create-Style.html"><span class="rms-start-icon" data-icon="plus"></span><div><strong>New style</strong><span>From the Buyers Worksheet · creates the style and its SKUs</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="rms-start" href="15-Purchase-Order.html"><span class="rms-start-icon" data-icon="file"></span><div><strong>New purchase order</strong><span>Header, pre-packs and bulk on one screen</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+
+      <div class="rms-stats" id="stats"></div>
+
+      <div class="hm-cols">
+        <section class="rms-card" aria-labelledby="drafts-t">
+          <div class="rms-card-head"><h2 class="rms-card-title" id="drafts-t">Continue where you left off</h2></div>
+          <div id="drafts"></div>
+        </section>
+        <section class="rms-card" aria-labelledby="recent-t">
+          <div class="rms-card-head"><h2 class="rms-card-title" id="recent-t">Recent styles and POs</h2><span class="rms-card-meta">This browser · sample</span></div>
+          <ul class="rms-feed" id="recent"></ul>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="assets/shell.js?v=8"></script>
+<script src="assets/data.js?v=3"></script>
+<script src="assets/home.js?v=1"></script>
+</body>
+</html>

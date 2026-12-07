@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="brand" data-look="rms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>14 · New style — RMS Workspace POC</title>
+<link rel="stylesheet" href="design-system/project/tokens.css?v=3">
+<link rel="stylesheet" href="design-system/project/components/bundle.css?v=3">
+<script src="assets/theme-boot.js?v=1"></script>
+<style>
+  /* Page layout only — components live in design-system/project/components/bundle.css */
+  .cs-cols { display: grid; grid-template-columns: minmax(0, 1fr) var(--rail-w); gap: var(--space-4); align-items: start; }
+  .cs-section { scroll-margin-top: calc(var(--topbar-h) + var(--space-4)); }
+  .cs-section .rms-card-body { padding-bottom: var(--space-2); }
+  .cs-off-note { padding: var(--space-3) var(--space-4); font-size: var(--text-xs); color: var(--color-text-3); }
+  .cs-matrix-wrap { overflow-x: auto; border: 1px solid var(--color-border); border-radius: var(--radius-md); }
+  .cs-matrix-wrap .rms-table td.colour { min-width: 168px; }
+  .cs-matrix-foot { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) 0 var(--space-1); }
+  .cs-matrix-foot .rms-combo { width: 260px; }
+  .cs-sku-total { margin-left: auto; font-size: var(--text-sm); }
+  .cs-sku-total strong { font-variant-numeric: tabular-nums; }
+  .cs-inseams { display: flex; align-items: center; gap: var(--space-4); height: var(--control-h); }
+  .cs-matrix-msg { min-height: 18px; font-size: var(--text-xs); color: var(--color-danger); }
+  .cs-rail { position: sticky; top: calc(var(--topbar-h) + var(--space-4)); }
+  .cs-steps { list-style: none; margin: 0; padding: var(--space-2); }
+  .cs-steps a {
+    display: flex; align-items: center; gap: var(--space-2); height: 32px; padding: 0 var(--space-2);
+    border-radius: var(--radius-sm); color: var(--color-text); text-decoration: none; font-size: var(--text-sm);
+  }
+  .cs-steps a:hover { background: var(--color-surface-2); }
+  .cs-step-state { margin-left: auto; font-size: var(--text-xs); color: var(--color-text-3); white-space: nowrap; }
+  .cs-step-state.is-done { color: var(--color-success); }
+  .cs-step-state.is-error { color: var(--color-danger); font-weight: var(--weight-semibold); }
+  .cs-step-state svg { width: 14px; height: 14px; vertical-align: -2px; }
+  .cs-figures { display: grid; grid-template-columns: 1fr auto; gap: 6px var(--space-3); margin: 0; padding: var(--space-3) var(--space-4); border-top: 1px solid var(--color-border); font-size: var(--text-xs); }
+  .cs-figures dt { color: var(--color-text-3); }
+  .cs-figures dd { margin: 0; text-align: right; font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }
+  .cs-rail-note { padding: var(--space-3) var(--space-4); border-top: 1px solid var(--color-border); font-size: var(--text-xs); color: var(--color-text-3); }
+  .cs-rail-note p { margin: 0 0 6px; }
+  .cs-rail-note p:last-child { margin: 0; }
+  .cs-neg { color: var(--color-danger); }
+  .cs-done-head { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; margin-bottom: var(--space-3); }
+  .cs-done-meta { font-size: var(--text-xs); color: var(--color-text-3); }
+  .cs-done-table { max-height: 300px; overflow-y: auto; border: 1px solid var(--color-border); border-radius: var(--radius-md); margin-top: var(--space-3); }
+  .cs-done-bar { display: flex; align-items: center; margin-top: var(--space-4); }
+  .cs-done-bar strong { font-size: var(--text-md); }
+  .cs-done-bar .rms-btn { margin-left: auto; }
+  .cs-ai { margin-bottom: var(--space-3); }
+  .cs-foot-note { margin-right: auto; font-size: var(--text-xs); color: var(--color-text-3); align-self: center; }
+</style>
+</head>
+<body>
+<div class="rms-app">
+  <aside class="rms-side" id="rms-side"></aside>
+
+  <div class="rms-main">
+    <header class="rms-top" id="rms-top"></header>
+
+    <main class="rms-content">
+      <div class="rms-page-head">
+        <div>
+          <div class="rms-eyebrow">Product Ops workspace</div>
+          <h1 class="rms-h1">New style</h1>
+        </div>
+        <div class="rms-page-actions">
+          <button type="button" class="rms-btn" id="fillDemo">Fill sample worksheet</button>
+        </div>
+      </div>
+
+      <div class="cs-cols">
+        <form id="styleForm" novalidate autocomplete="off">
+
+          <!-- 1 · Hierarchy & description (BRD 7.1 steps 2–3 · ST-1) -->
+          <section class="rms-card cs-section" id="sec-1" aria-labelledby="sec-1-t">
+            <div class="rms-card-head"><span class="rms-card-step">1</span><h2 class="rms-card-title" id="sec-1-t">Hierarchy &amp; description</h2></div>
+            <div class="rms-card-body rms-grid">
+              <div class="rms-field rms-col-3" data-f="dept">
+                <div class="rms-label-row"><label class="rms-label" for="dept">Department<span class="rms-req">*</span></label></div>
+                <select class="rms-select" id="dept" required></select>
+                <div class="rms-msg"></div>
+              </div>
+              <div class="rms-field rms-col-3" data-f="cls">
+                <div class="rms-label-row"><label class="rms-label" for="cls">Class<span class="rms-req">*</span></label></div>
+                <select class="rms-select" id="cls" required></select>
+                <div class="rms-msg"></div>
+              </div>
+              <div class="rms-field rms-col-3" data-f="sub">
+                <div class="rms-label-row"><label class="rms-label" for="sub">Subclass<span class="rms-req">*</span></label></div>
+                <select class="rms-select" id="sub" required></select>
+                <div class="rms-msg"></div>
+              </div>
+              <div class="rms-field rms-col-3" data-f="costZone">
+                <div class="rms-label-row"><label class="rms-label" for="costZone">Cost zone<span class="rms-req">*</span></label></div>
+                <input class="rms-input num" id="costZone" inputmode="numeric" data-auto>
+                <div class="rms-msg"></div>
+              </div>
+              <div class="rms-field rms-col-8" data-f="longDesc">
+                <div class="rms-label-row"><label class="rms-label" for="longDesc">Long description<span class="rms-req">*</span></label></div>
+                <input class="rms-input" id="longDesc" maxlength="120" placeholder="As on the Buyers Worksheet">
+                <div class="rms-msg"></div>
+              </div>
+              <div class="rms-field rms-col-4" data-f="shortDesc">
+                <div class="rms-label-row"><label class="rms-label" for="shortDesc">Short description<span class="rms-req">*</span></label></div>
+                <input class="rms-input" id="shortDesc" maxlength="20" data-auto>
+                <div class="rms-msg"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2 · Supplier, cost & retail (steps 4, 7 · ST-2, ST-4) -->
+          <section class="rms-card cs-section" id="sec-2" aria-labelledby="sec-2-t">
+            <div class="rms-card-head"><span class="rms-card-step">2</span><h2 class="rms-card-title" id="sec-2-t">Supplier, cost &amp; retail</h2><span class="rms-card-meta">Amounts in USD unless marked</span></div>
+            <div class="rms-card-body rms-grid">
+              <div class="rms-field rms-col-6" data-f="supplier">
+                <div class="rms-label-row"><label class="rms-label" for="supplier">Supplier<span class="rms-req">*</span></label><span id="supplierTerms"></span></div>
+                <div class="rms-combo">
+                  <span class="rms-combo-icon" data-icon="search"></span>
+                  <input class="rms-input" id="supplier" role="combobox" aria-expanded="false" aria-controls="supplierList" aria-autocomplete="list" placeholder="Number or name">
+                  <ul class="rms-listbox" id="supplierList" role="listbox" hidden></ul>
+                </div>
+                <div class="rms-msg"></div>
+              </div>
+              <div class="rms-field rms-col-6" data-f="vpn">
+                <div class="rms-label-row"><label class="rms-label" for="vpn">VPN<span class="rms-req">*</span></label></div>
+                <input class="rms-input" id="vpn" maxlength="30" placeholder="Vendor product number">
+                <div class="rms-msg"></div>
+              </div>
+              <div class="rms-field rms-col-3" data-f="unitCost">
+                <div class="rms-label-row"><label class="rms-label" for="unitCost">Unit cost<span class="rms-req">*</span></label></div>
+                <div class="rms-affix"><input class="rms-input num" id="unitCost" inputmode="decimal"><span class="rms-affix-unit">USD</span></div>
+                <div class="rms-msg"></div>
+              </div>
+              <div class="rms-field rms-col-3" data-f="usRetail">
+                <div class="rms-label-row"><label class="rms-label" for="usRetail">US retail<span class="rms-req">*</span></label></div>
+                <div class="rms-affix"><input class="rms-input num" id="usRetail" inputmode="decimal"><span class="rms-affix-unit">USD</span></div>
+                <div class="rms-msg"></div>
+              </div>
+              <div class="rms-field rms-col-3" data-f="markup">
+                <div class="rms-label-row"><span class="rms-label" id="markupLbl">Markup</span><span class="rms-tag rms-tag--auto" data-tip="(retail − cost) ÷ retail · formula TBC">auto</span></div>
+                <div class="rms-readout" aria-labelledby="markupLbl" aria-live="polite"><span id="markup">—</span></div>
+                <div class="rms-msg"></div>
+              </div>
+              <div class="rms-field rms-col-3" data-f="canRetail">
+                <div class="rms-label-row">
+                  <label class="rms-label" for="canRetail">Canada retail</label>
+                  <label class="rms-check" style="margin-left:auto"><input type="checkbox" id="zoneFree"><span class="rms-label">Zone-free</span></label>
+                </div>
+                <div class="rms-affix"><input class="rms-input num" id="canRetail" inputmode="decimal" disabled><span class="rms-affix-unit">CAD</span></div>
+                <div class="rms-msg"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3 · DDP cost details (steps 5–6 · ST-3) -->
+          <section class="rms-card cs-section" id="sec-3" aria-labelledby="sec-3-t">
+            <div class="rms-card-head"><span class="rms-card-step">3</span><h2 class="rms-card-title" id="sec-3-t">DDP cost details</h2><span class="rms-card-meta" id="ddpMeta">DDP suppliers only</span></div>
+            <div class="cs-off-note" id="ddpOff">Not needed for this supplier. Pick a DDP supplier to enter lading port, discharge port and commission.</div>
+            <div class="rms-card-body rms-grid" id="ddpOn" hidden>
+              <div class="rms-field rms-col-4" data-f="ladingPort">
+                <div class="rms-label-row"><label class="rms-label" for="ladingPort">Lading port<span class="rms-req">*</span></label></div>
+                <select class="rms-select" id="ladingPort" required></select>
+                <div class="rms-msg"></div>
+              </div>
+              <div class="rms-field rms-col-4" data-f="dischargePort">
+                <div class="rms-label-row"><label class="rms-label" for="dischargePort">Discharge port<span class="rms-req">*</span></label></div>
+                <input class="rms-input" id="dischargePort" data-auto>
+                <div class="rms-msg"></div>
+              </div>
+              <div class="rms-field rms-col-4" data-f="commission">
+                <div class="rms-label-row"><label class="rms-label" for="commission">Commission</label></div>
+                <div class="rms-affix"><input class="rms-input num" id="commission" inputmode="decimal"><span class="rms-affix-unit">%</span></div>
+                <div class="rms-msg"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4 · Season & phase (step 8 · ST-5) -->
+          <section class="rms-card cs-section" id="sec-4" aria-labelledby="sec-4-t">
+            <div class="rms-card-head"><span class="rms-card-step">4</span><h2 class="rms-card-title" id="sec-4-t">Season &amp; phase</h2></div>
+            <div class="rms-card-body rms-grid">
+              <div class="rms-field rms-col-4" data-f="season">
+                <div class="rms-label-row"><label class="rms-label" for="season">Season<span class="rms-req">*</span></label></div>
+                <select class="rms-select" id="season" required data-auto>
+                  <option value="" disabled selected>Pick a subclass first</option>
+                  <option value="1">1 · S/S</option>
+                  <option value="2">2 · F/W</option>
+                  <option value="3">3 · A/S</option>
+                </select>
+                <div class="rms-msg"></div>
+              </div>
+              <div class="rms-field rms-col-4" data-f="phase">
+                <div class="rms-label-row"><label class="rms-label" for="phase">Phase<span class="rms-req">*</span></label></div>
+                <select class="rms-select" id="phase" required></select>
+                <div class="rms-msg"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5 · UDAs (step 9 · ST-6, ST-8) -->
+          <section class="rms-card cs-section" id="sec-5" aria-labelledby="sec-5-t">
+            <div class="rms-card-head"><span class="rms-card-step">5</span><h2 class="rms-card-title" id="sec-5-t">User defined attributes</h2></div>
+            <div class="rms-card-body rms-grid">
+              <div class="rms-field rms-col-4" data-f="udaFit">
+                <div class="rms-label-row"><label class="rms-label" for="udaFit">Fit<span class="rms-req">*</span></label></div>
+                <select class="rms-select" id="udaFit" required></select>
+                <div class="rms-msg"></div>
+              </div>
+              <div class="rms-field rms-col-4" data-f="udaFabric">
+                <div class="rms-label-row"><label class="rms-label" for="udaFabric">Fabric type<span class="rms-req">*</span></label></div>
+                <select class="rms-select" id="udaFabric" required></select>
+                <div class="rms-msg"></div>
+              </div>
+              <div class="rms-field rms-col-4" data-f="udaPattern">
+                <div class="rms-label-row"><label class="rms-label" for="udaPattern">Pattern</label></div>
+                <select class="rms-select" id="udaPattern"></select>
+                <div class="rms-msg"></div>
+              </div>
+              <div class="rms-field rms-col-8" data-f="sellingFeatures">
+                <div class="rms-label-row"><label class="rms-label" for="sellingFeatures">#360 Selling features<span class="rms-req">*</span></label><button type="button" class="rms-reset" id="aiSuggest">Suggest with AI</button></div>
+                <textarea class="rms-textarea" id="sellingFeatures" maxlength="400" placeholder="Key product details, different from the style description"></textarea>
+                <div class="rms-msg">If unknown, check with the E-comm Copy Writer.</div>
+              </div>
+              <div class="rms-field rms-col-4" data-f="fabricContent">
+                <div class="rms-label-row"><label class="rms-label" for="fabricContent">#362 Fabric content e-comm<span class="rms-req">*</span></label><button type="button" class="rms-reset" id="useTbd">Use “tbd”</button></div>
+                <input class="rms-input" id="fabricContent" maxlength="120" placeholder="e.g. 60% cotton, 40% polyester">
+                <div class="rms-msg">Enter “tbd” if unknown.</div>
+              </div>
+              <!-- AI suggestion for #360 (C-32): a person must press Accept or Edit; nothing changes by itself -->
+              <div class="rms-col-8 cs-ai" id="aiBox" hidden></div>
+            </div>
+          </section>
+
+          <!-- 6 · Colours & sizes → SKUs (steps 10–11 · ST-7) -->
+          <section class="rms-card cs-section" id="sec-6" aria-labelledby="sec-6-t">
+            <div class="rms-card-head"><span class="rms-card-step">6</span><h2 class="rms-card-title" id="sec-6-t">Colours &amp; sizes</h2><span class="rms-card-meta">Each ticked cell creates one SKU</span></div>
+            <div class="rms-card-body">
+              <div class="rms-grid">
+                <div class="rms-field rms-col-3" data-f="colorGroup">
+                  <div class="rms-label-row"><label class="rms-label" for="colorGroup">Colour group<span class="rms-req">*</span></label></div>
+                  <input class="rms-input num" id="colorGroup" inputmode="numeric" data-auto>
+                  <div class="rms-msg"></div>
+                </div>
+                <div class="rms-field rms-col-4" data-f="sizeGroup">
+                  <div class="rms-label-row"><label class="rms-label" for="sizeGroup">Size group<span class="rms-req">*</span></label></div>
+                  <select class="rms-select" id="sizeGroup" required></select>
+                  <div class="rms-msg"></div>
+                </div>
+                <div class="rms-field rms-col-5" data-f="size2Group">
+                  <div class="rms-label-row"><label class="rms-label" for="size2Group">Size 2 group (inseam)</label></div>
+                  <select class="rms-select" id="size2Group"></select>
+                  <div class="rms-msg"></div>
+                </div>
+                <div class="rms-field rms-col-12" data-f="inseams" id="inseamRow" hidden>
+                  <div class="rms-label-row"><span class="rms-label">Inseams<span class="rms-req">*</span></span></div>
+                  <div class="cs-inseams" id="inseams"></div>
+                  <div class="rms-msg"></div>
+                </div>
+              </div>
+
+              <div class="cs-matrix-wrap" id="matrixWrap"></div>
+              <div class="cs-matrix-foot">
+                <div class="rms-combo" id="colourCombo">
+                  <span class="rms-combo-icon" data-icon="plus"></span>
+                  <input class="rms-input" id="colourAdd" role="combobox" aria-expanded="false" aria-controls="colourList" aria-autocomplete="list" placeholder="Add colour (code or name)">
+                  <ul class="rms-listbox" id="colourList" role="listbox" hidden></ul>
+                </div>
+                <span class="cs-sku-total"><strong id="skuCount">0</strong> SKUs will be created</span>
+              </div>
+              <div class="cs-matrix-msg" id="matrixMsg" data-f="skus"></div>
+            </div>
+          </section>
+        </form>
+
+        <aside class="cs-rail" aria-label="Style summary">
+          <div class="rms-card">
+            <div class="rms-card-head"><h2 class="rms-card-title">Style summary</h2></div>
+            <ol class="cs-steps" id="steps"></ol>
+            <dl class="cs-figures">
+              <dt>Supplier terms</dt><dd id="figTerms">—</dd>
+              <dt>Markup</dt><dd id="figMarkup">—</dd>
+              <dt>Season</dt><dd id="figSeason">—</dd>
+              <dt>SKUs to create</dt><dd id="figSkus">0</dd>
+            </dl>
+            <div class="cs-rail-note">
+              <p><span class="rms-kbd">Tab</span> moves in worksheet order. <span class="rms-kbd">Ctrl</span> <span class="rms-kbd">Enter</span> submits.</p>
+              <p><span class="rms-tag rms-tag--auto">auto</span> System default. Change it to override; <em>Reset</em> brings it back.</p>
+              <p><span class="rms-tag rms-tag--tbc">sample</span> Hierarchy names, suppliers, UDA lists, phases, ports and colours are sample data. Real lists TBC.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="rms-actionbar">
+      <div class="rms-actionbar-status" id="draftStatus">New draft</div>
+      <div class="rms-actionbar-right">
+        <div class="rms-issues" id="issues" aria-live="polite"></div>
+        <button type="button" class="rms-btn rms-btn--primary" id="submitBtn">Submit &amp; approve</button>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<!-- Result: style approved -->
+<dialog class="rms-dialog" id="doneDialog" aria-labelledby="doneTitle">
+  <div class="rms-dialog-head">
+    <h2 class="rms-dialog-title" id="doneTitle">Style approved</h2>
+    <button type="button" class="rms-x" data-close aria-label="Close" data-icon="x"></button>
+  </div>
+  <div class="rms-dialog-body" id="doneBody"></div>
+  <div class="rms-dialog-foot">
+    <span class="cs-foot-note">Simulated · nothing is written to RMS 19</span>
+    <button type="button" class="rms-btn" id="anotherBtn">Create another style</button>
+    <a class="rms-btn rms-btn--primary" id="poLink" href="15-Purchase-Order.html">Create PO for this style</a>
+  </div>
+</dialog>
+
+<!-- Confirm: discard draft -->
+<dialog class="rms-dialog" id="discardDialog" style="width:420px" aria-labelledby="discardTitle">
+  <div class="rms-dialog-head">
+    <h2 class="rms-dialog-title" id="discardTitle">Discard this draft?</h2>
+    <button type="button" class="rms-x" data-close aria-label="Close" data-icon="x"></button>
+  </div>
+  <div class="rms-dialog-body">Everything entered on this style will be cleared.</div>
+  <div class="rms-dialog-foot">
+    <button type="button" class="rms-btn" data-close>Cancel</button>
+    <button type="button" class="rms-btn rms-btn--primary" id="discardYes">Discard draft</button>
+  </div>
+</dialog>
+
+<script src="assets/shell.js?v=8"></script>
+<script src="assets/data.js?v=3"></script>
+<script src="assets/create-style.js?v=7"></script>
+</body>
+</html>

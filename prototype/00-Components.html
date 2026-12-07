@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="brand" data-look="rms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>00 · Components — RMS Workspace POC</title>
+<link rel="stylesheet" href="design-system/project/tokens.css?v=3">
+<link rel="stylesheet" href="design-system/project/components/bundle.css?v=3">
+<script src="assets/theme-boot.js?v=1"></script>
+<style>
+  /* Spec page layout only */
+  .ds-sec { scroll-margin-top: calc(var(--topbar-h) + var(--space-4)); }
+  .ds-intro { max-width: 760px; margin: 0 0 var(--space-4); color: var(--color-text-2); }
+  .ds-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-3); }
+  .ds-row + .ds-row { margin-top: var(--space-3); }
+  .ds-cell { display: flex; flex-direction: column; gap: var(--space-1); }
+  .ds-cap { font-size: var(--text-xs); color: var(--color-text-3); }
+  .ds-swatches { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-3); }
+  .ds-sw { border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; background: var(--color-surface); }
+  .ds-sw i { display: block; height: 44px; border-bottom: 1px solid var(--color-border); }
+  .ds-sw div { padding: 6px 8px; font-size: var(--text-xs); line-height: 16px; }
+  .ds-sw code { font-family: var(--font-mono); color: var(--color-text-3); font-size: var(--text-xs); }
+  .ds-type td { vertical-align: middle; }
+  .ds-space { display: flex; align-items: flex-end; gap: var(--space-4); }
+  .ds-space span { display: block; background: var(--color-accent-border); }
+  .ds-w { width: 260px; }
+  .ds-rules { margin: 0; padding-left: 18px; font-size: var(--text-xs); color: var(--color-text-2); line-height: 1.6; }
+  .ds-qty th.size, .ds-qty td.size { width: 64px; text-align: center; } .ds-qty .num { width: 96px; } /* demo widths, same as the PO pack table */
+  .ds-toc { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin-bottom: var(--space-4); font-size: var(--text-xs); }
+  .ds-toast-demo { position: static; animation: none; display: inline-flex; }
+  .ds-bar-demo { position: static; border: 1px solid var(--color-border); border-radius: var(--radius-md); box-shadow: none; }
+  .ds-list-demo { position: static; width: 320px; }
+</style>
+</head>
+<body>
+<div class="rms-app">
+  <aside class="rms-side" id="rms-side"></aside>
+  <div class="rms-main">
+    <header class="rms-top" id="rms-top"></header>
+    <main class="rms-content">
+      <div class="rms-page-head">
+        <div><div class="rms-eyebrow">Design system · draft 1</div><h1 class="rms-h1">Components</h1></div>
+      </div>
+      <p class="ds-intro">One component set for every POC screen. Pages use tokens from <code>design-system/project/tokens.css</code> and classes from <code>design-system/project/components/bundle.css</code> only. Rules are in <code>design-system/project/README.md</code>. Default look: <strong>Maurices RMS</strong>, the Maurices web palette on calm, roomy work-tool components. The top-bar switch still shows Maurices web and iFix for comparison. Sizes on this page are read from the live theme. Final theme <span class="rms-tag rms-tag--tbc">TBC</span></p>
+
+      <nav class="ds-toc" aria-label="On this page">
+        <a href="#colour">Colour</a><a href="#type">Type &amp; spacing</a><a href="#buttons">Buttons</a><a href="#fields">Form fields</a>
+        <a href="#auto">Auto values</a><a href="#validation">Validation</a><a href="#tags">Tags &amp; status</a><a href="#alerts">Alerts</a>
+        <a href="#table">Tables &amp; grids</a><a href="#copy">Copyable numbers</a><a href="#bar">Action bar &amp; toast</a>
+        <a href="#states">Empty &amp; loading</a><a href="#ai">AI suggestion</a>
+        <a href="#lists">Stats, tabs &amp; lists</a><a href="#tree">Tree &amp; details</a>
+      </nav>
+
+      <!-- Colour -->
+      <section class="rms-card ds-sec" id="colour">
+        <div class="rms-card-head"><h2 class="rms-card-title">Colour</h2><span class="rms-card-meta">Values change with the theme · status colours are shared</span></div>
+        <div class="rms-card-body">
+          <div class="ds-swatches" id="swatches"></div>
+          <ul class="ds-rules" style="margin-top:var(--space-3)">
+            <li>Primary colour is for the one main action per screen and links. Never for status.</li>
+            <li>Status colours (success, warning, danger, info) mean the same thing on every screen.</li>
+            <li>Maurices web theme: light teal <code>#55BAB7</code> fails contrast (2.3:1), so it is not used for text or button fills.</li>
+            <li>Text ≥ 4.5:1 and icons ≥ 3:1 on their background.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Type & spacing -->
+      <section class="rms-card ds-sec" id="type">
+        <div class="rms-card-head"><h2 class="rms-card-title">Type &amp; spacing</h2><span class="rms-card-meta">Sizes read from the current theme</span></div>
+        <div class="rms-card-body is-flush">
+          <table class="rms-table ds-type">
+            <thead><tr><th>Token</th><th>Size</th><th>Use</th><th>Sample</th></tr></thead>
+            <tbody>
+              <tr><td class="rms-mono">--text-2xl</td><td data-size="--text-2xl"></td><td>Page title (iFix: serif H1)</td><td><span class="rms-h1" style="margin:0">New style</span></td></tr>
+              <tr><td class="rms-mono">--text-xl</td><td data-size="--text-xl"></td><td>Dialog title</td><td style="font-size:var(--text-xl);font-weight:var(--weight-semibold)">Style approved</td></tr>
+              <tr><td class="rms-mono">--text-lg</td><td data-size="--text-lg"></td><td>Card titles (Maurices RMS) · large numbers</td><td style="font-size:var(--text-lg);font-weight:var(--weight-semibold)">Supplier, cost &amp; retail</td></tr>
+              <tr><td class="rms-mono">--text-md</td><td data-size="--text-md"></td><td>Body, inputs, buttons (Maurices RMS) · card titles (iFix)</td><td style="font-size:var(--text-md)">Ribbed Knit Mock Neck Top</td></tr>
+              <tr><td class="rms-mono">--text-sm</td><td data-size="--text-sm"></td><td>Labels, table headers (Maurices RMS) · body (iFix)</td><td style="font-size:var(--text-sm);font-weight:var(--weight-semibold)">Unit cost</td></tr>
+              <tr><td class="rms-mono">--text-xs</td><td data-size="--text-xs"></td><td>Tags, hints, error lines</td><td style="font-size:var(--text-xs)">Season 2 · F/W from last digit</td></tr>
+            </tbody>
+          </table>
+          <div style="padding:var(--space-4)">
+            <div class="ds-cap" style="margin-bottom:var(--space-2)">Spacing scale (4px base): 4 · 8 · 12 · 16 · 20 · 24 · 32. Inputs <span data-size="--control-h"></span>, buttons <span data-size="--btn-h"></span>, table rows <span data-size="--row-h"></span> high.</div>
+            <div class="ds-space">
+              <span style="width:4px;height:4px"></span><span style="width:8px;height:8px"></span><span style="width:12px;height:12px"></span>
+              <span style="width:16px;height:16px"></span><span style="width:20px;height:20px"></span><span style="width:24px;height:24px"></span><span style="width:32px;height:32px"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Buttons -->
+      <section class="rms-card ds-sec" id="buttons">
+        <div class="rms-card-head"><h2 class="rms-card-title">Buttons</h2></div>
+        <div class="rms-card-body">
+          <div class="ds-row">
+            <div class="ds-cell"><button class="rms-btn rms-btn--primary">Submit &amp; approve</button><span class="ds-cap">Primary · one per screen</span></div>
+            <div class="ds-cell"><button class="rms-btn">Fill sample worksheet</button><span class="ds-cap">Secondary</span></div>
+            <div class="ds-cell"><button class="rms-btn rms-btn--ghost">Add colour</button><span class="ds-cap">Ghost</span></div>
+            <div class="ds-cell"><button class="rms-btn rms-btn--primary is-loading">Submitting…</button><span class="ds-cap">Loading</span></div>
+            <div class="ds-cell"><button class="rms-btn" aria-disabled="true">Create PO</button><span class="ds-cap">Not available yet</span></div>
+            <div class="ds-cell"><span><button class="rms-reset">Reset</button> · <button class="rms-link">Discard draft</button></span><span class="ds-cap">Text actions</span></div>
+            <div class="ds-cell"><span><span class="rms-kbd">Ctrl</span> <span class="rms-kbd">Enter</span></span><span class="ds-cap">Shortcut hint</span></div>
+          </div>
+          <!-- small size on its own row: it is used inside tables and dialogs, not next to full-size buttons -->
+          <div class="ds-row" style="margin-top:var(--space-3)">
+            <div class="ds-cell"><button class="rms-btn rms-btn--sm">Copy all</button><span class="ds-cap">Small · inside tables and dialogs</span></div>
+          </div>
+          <ul class="ds-rules" style="margin-top:var(--space-3)">
+            <li>The primary button is never disabled. Pressing it with missing fields lists what to fix and jumps to the first one.</li>
+            <li>Actions that need a screen not built yet use <code>aria-disabled</code> and a short tooltip.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Form fields -->
+      <section class="rms-card ds-sec" id="fields">
+        <div class="rms-card-head"><h2 class="rms-card-title">Form fields</h2><span class="rms-card-meta">Label above · message line reserved below</span></div>
+        <div class="rms-card-body rms-grid">
+          <!-- added 2026-12-07 (PO screen): sub-heading inside a card -->
+          <div class="rms-subhead">Sub-heading · groups fields inside one card</div>
+          <div class="rms-field rms-col-3"><div class="rms-label-row"><label class="rms-label" for="d1">Text<span class="rms-req">*</span></label></div><input class="rms-input" id="d1" placeholder="Placeholder"><div class="rms-msg">Hint text</div></div>
+          <div class="rms-field rms-col-3"><div class="rms-label-row"><label class="rms-label" for="d2">Select</label></div><select class="rms-select" id="d2"><option>201 · Toppers</option><option>279 · Shoes</option></select><div class="rms-msg"></div></div>
+          <div class="rms-field rms-col-3"><div class="rms-label-row"><label class="rms-label" for="d3">Amount</label></div><div class="rms-affix"><input class="rms-input num" id="d3" value="29.90"><span class="rms-affix-unit">USD</span></div><div class="rms-msg"></div></div>
+          <div class="rms-field rms-col-3"><div class="rms-label-row"><span class="rms-label">Computed</span><span class="rms-tag rms-tag--auto">auto</span></div><div class="rms-readout">67.2%</div><div class="rms-msg"></div></div>
+          <div class="rms-field rms-col-3"><div class="rms-label-row"><label class="rms-label" for="d5">Disabled</label></div><input class="rms-input" id="d5" disabled value="Set by price zone"><div class="rms-msg"></div></div>
+          <div class="rms-field rms-col-3"><div class="rms-label-row"><span class="rms-label">Search (combobox)</span></div>
+            <div class="rms-combo"><span class="rms-combo-icon" data-icon="search"></span><input class="rms-input" placeholder="Number or name" aria-label="Supplier search"></div><div class="rms-msg">Type a number or part of a name</div></div>
+          <!-- added 2026-12-07 (PO screen): date field -->
+          <div class="rms-field rms-col-3"><div class="rms-label-row"><label class="rms-label" for="dDate">Date</label></div><input class="rms-input" id="dDate"><div class="rms-msg">Type MMDDYY or pick · Alt+↓ opens</div></div>
+          <div class="rms-field rms-col-3 is-error"><div class="rms-label-row"><label class="rms-label" for="dDate2">Date · error</label></div><input class="rms-input" id="dDate2" value="13/01/2027" aria-invalid="true"><div class="rms-msg">Enter a date as MM/DD/YYYY.</div></div>
+          <div class="rms-field rms-col-6"><div class="rms-label-row"><label class="rms-label" for="d7">Text area · fixed 88px, scrolls inside</label></div><textarea class="rms-textarea" id="d7">Soft rib knit with a mock neck and long sleeves.</textarea><div class="rms-msg"></div></div>
+          <div class="rms-field rms-col-6"><div class="rms-label-row"><span class="rms-label">Combobox list</span></div>
+            <ul class="rms-listbox ds-list-demo" role="listbox" aria-label="Example">
+              <li class="rms-option" aria-selected="true"><span class="rms-mono"><mark>1004</mark>57</span><span>Sample Knits Ltd.</span><span class="rms-tag rms-tag--ddp">DDP</span></li>
+              <li class="rms-option"><span class="rms-mono">100689</span><span>Demo Textiles Group</span><span class="rms-tag rms-tag--ddp">DDP</span></li>
+              <li class="rms-option"><span class="rms-mono">100231</span><span>Sample Apparel Co.</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Auto values -->
+      <section class="rms-card ds-sec" id="auto">
+        <div class="rms-card-head"><h2 class="rms-card-title">Auto values</h2><span class="rms-card-meta">Spec §5.2 · defaults visible and editable</span></div>
+        <div class="rms-card-body rms-grid">
+          <div class="rms-field rms-col-3"><div class="rms-label-row"><label class="rms-label" for="a1">Cost zone</label><span class="rms-tag rms-tag--auto">auto</span></div><input class="rms-input num" id="a1" value="1"><div class="rms-msg"></div></div>
+          <div class="rms-field rms-col-3"><div class="rms-label-row"><label class="rms-label" for="a2">Location</label><span class="rms-tag rms-tag--edited">edited</span><button class="rms-reset">Reset</button></div><input class="rms-input num" id="a2" value="40"><div class="rms-msg"></div></div>
+          <div class="rms-col-6"><ul class="ds-rules">
+            <li><b>auto</b>: value set by a rule (cost zone 1, location 42, discharge US, season, OTB date, PI #, agent). The user can type over it.</li>
+            <li><b>edited</b> + <b>Reset</b>: the user changed it. Reset brings back the rule's value.</li>
+            <li>Clearing an auto field and leaving it restores the auto value.</li>
+          </ul></div>
+        </div>
+      </section>
+
+      <!-- Validation -->
+      <section class="rms-card ds-sec" id="validation">
+        <div class="rms-card-head"><h2 class="rms-card-title">Validation</h2><span class="rms-card-meta">Spec §5.3 · rule errors when leaving a filled field · empty required fields on submit</span></div>
+        <div class="rms-card-body rms-grid">
+          <div class="rms-field rms-col-3 is-error"><div class="rms-label-row"><label class="rms-label" for="v1">Season<span class="rms-req">*</span></label><span class="rms-tag rms-tag--edited">edited</span><button class="rms-reset">Reset</button></div><select class="rms-select" id="v1"><option>1 · S/S</option></select><div class="rms-msg">Must match the subclass last digit: 2 · F/W.</div></div>
+          <div class="rms-field rms-col-3 is-error"><div class="rms-label-row"><label class="rms-label" for="v2">Fit<span class="rms-req">*</span></label></div><select class="rms-select" id="v2"><option>Select</option></select><div class="rms-msg">Required UDA.</div></div>
+          <div class="rms-field rms-col-3 is-error"><div class="rms-label-row"><label class="rms-label" for="v3">#360 Selling features<span class="rms-req">*</span></label></div><input class="rms-input" id="v3" value="Ribbed Knit Mock Neck Top"><div class="rms-msg">Must be different from the style description.</div></div>
+          <div class="rms-field rms-col-3 is-error"><div class="rms-label-row"><label class="rms-label" for="v4">Lading port<span class="rms-req">*</span></label></div><select class="rms-select" id="v4"><option>Select</option></select><div class="rms-msg">Lading port is required for DDP suppliers.</div></div>
+          <div class="rms-field rms-col-4 is-error"><div class="rms-label-row"><label class="rms-label" for="v5">Unit cost<span class="rms-req">*</span></label></div><div class="rms-affix"><input class="rms-input num" id="v5" value="9,80"><span class="rms-affix-unit">USD</span></div><div class="rms-msg">Numbers only.</div></div>
+          <div class="rms-col-8"><ul class="ds-rules">
+            <li>Message goes directly under the field. The line is always reserved, so nothing below moves.</li>
+            <li>Short, plain sentence that says what to do. No error codes.</li>
+            <li>The four BRD rules shown here are required by the acceptance checklist.</li>
+          </ul></div>
+        </div>
+      </section>
+
+      <!-- Tags -->
+      <section class="rms-card ds-sec" id="tags">
+        <div class="rms-card-head"><h2 class="rms-card-title">Tags &amp; status</h2></div>
+        <div class="rms-card-body">
+          <div class="ds-row">
+            <span class="rms-tag">Non-DDP</span><span class="rms-tag rms-tag--ddp">DDP</span><span class="rms-tag rms-tag--auto">auto</span>
+            <span class="rms-tag rms-tag--edited">edited</span><span class="rms-tag rms-tag--tbc">TBC</span>
+          </div>
+          <div class="ds-row">
+            <span class="rms-badge rms-badge--success">Approved</span><span class="rms-badge rms-badge--warning">Pending approval</span>
+            <span class="rms-badge rms-badge--danger">Rejected</span><span class="rms-badge rms-badge--info">Submitted</span><span class="rms-badge">Draft</span>
+          </div>
+          <ul class="ds-rules" style="margin-top:var(--space-3)"><li>Tags label a value. Badges show record status (dot). Replaces iFix's mixed Active / Ask / Assist / Act styles.</li></ul>
+        </div>
+      </section>
+
+      <!-- Alerts -->
+      <section class="rms-card ds-sec" id="alerts">
+        <div class="rms-card-head"><h2 class="rms-card-title">Alerts</h2><span class="rms-card-meta">Same shape, colour = meaning · action inside the sentence</span></div>
+        <div class="rms-card-body" style="display:grid;gap:var(--space-2)">
+          <div class="rms-alert"><span data-icon="info"></span><span>Location defaults to 42. Canada and e-commerce orders are TBC.</span></div>
+          <div class="rms-alert rms-alert--warning"><span data-icon="alert"></span><span>This PO is over your approval limit. It will be sent to the buyer and planner. <button class="rms-link">See limit</button></span></div>
+          <div class="rms-alert rms-alert--danger"><span data-icon="error"></span><span>Couldn't load suppliers. <button class="rms-link">Try again</button></span></div>
+          <div class="rms-alert rms-alert--success"><span data-icon="checkCircle"></span><span>Submitted and approved.</span></div>
+        </div>
+      </section>
+
+      <!-- Tables -->
+      <section class="rms-card ds-sec" id="table">
+        <div class="rms-card-head"><h2 class="rms-card-title">Tables &amp; grids</h2><span class="rms-card-meta">34px rows · sticky header · numbers right-aligned</span></div>
+        <div class="rms-card-body">
+          <div style="border:1px solid var(--color-border);border-radius:var(--radius-md);overflow:hidden">
+            <table class="rms-table rms-matrix">
+              <thead><tr><th>Colour</th><th class="size">XS</th><th class="size">S</th><th class="size">M</th><th class="size">L</th><th class="size">XL</th><th class="size">XXL</th><th class="num">SKUs</th></tr></thead>
+              <tbody>
+                <tr><td><span class="swatch" style="background:#26324f"></span>Navy <span class="rms-mono">410</span></td>
+                  <td class="size"><label><input type="checkbox" aria-label="XS"></label></td><td class="size"><label><input type="checkbox" checked aria-label="S"></label></td><td class="size"><label><input type="checkbox" checked aria-label="M"></label></td><td class="size"><label><input type="checkbox" checked aria-label="L"></label></td><td class="size"><label><input type="checkbox" checked aria-label="XL"></label></td><td class="size"><label><input type="checkbox" aria-label="XXL"></label></td><td class="num">4</td></tr>
+                <tr><td><span class="swatch" style="background:#1d1d1f"></span>Black <span class="rms-mono">001</span></td>
+                  <td class="size"><label><input type="checkbox" checked aria-label="XS"></label></td><td class="size"><label><input type="checkbox" checked aria-label="S"></label></td><td class="size"><label><input type="checkbox" checked aria-label="M"></label></td><td class="size"><label><input type="checkbox" checked aria-label="L"></label></td><td class="size"><label><input type="checkbox" checked aria-label="XL"></label></td><td class="size"><label><input type="checkbox" checked aria-label="XXL"></label></td><td class="num">6</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul class="ds-rules" style="margin-top:var(--space-3)">
+            <li>Sizes are always in worksheet order (XS → XXL, 0 → 24), never alphabetical.</li>
+            <li>One line per cell. Size columns use a fixed width; the table scrolls sideways if it has to.</li>
+          </ul>
+          <!-- added 2026-12-07 (PO screen): quantity grid with cell inputs -->
+          <div style="border:1px solid var(--color-border);border-radius:var(--radius-md);overflow:hidden;margin-top:var(--space-4)">
+            <table class="rms-table ds-qty">
+              <thead><tr><th>Pack</th><th class="size">S</th><th class="size">M</th><th class="size">L</th><th class="num">Packs</th><th class="num">Units</th></tr></thead>
+              <tbody>
+                <tr><td>1 · Navy <span class="rms-mono">410</span></td><td class="size"><input class="rms-cell-input" inputmode="numeric" value="2" aria-label="Pack 1 size S"></td><td class="size"><input class="rms-cell-input" inputmode="numeric" value="3" aria-label="Pack 1 size M"></td><td class="size"><input class="rms-cell-input" inputmode="numeric" value="2" aria-label="Pack 1 size L"></td><td class="num"><input class="rms-cell-input" inputmode="numeric" value="40" aria-label="Pack 1 packs"></td><td class="num">280</td></tr>
+                <tr><td>2 · Black <span class="rms-mono">001</span></td><td class="size"><input class="rms-cell-input" inputmode="numeric" value="2" aria-label="Pack 2 size S"></td><td class="size"><input class="rms-cell-input" inputmode="numeric" disabled aria-label="Pack 2 size M, no SKU"></td><td class="size"><input class="rms-cell-input" inputmode="numeric" value="2" aria-label="Pack 2 size L"></td><td class="num"><input class="rms-cell-input is-error" inputmode="numeric" value="3o" aria-invalid="true" aria-label="Pack 2 packs"></td><td class="num">0</td></tr>
+                <tr class="is-total"><td>Total</td><td class="size"></td><td class="size"></td><td class="size"></td><td class="num">40</td><td class="num">280</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="rms-msg" id="qtyMsg" aria-live="polite" style="color:var(--color-danger);margin-top:var(--space-1)"></div>
+          <ul class="ds-rules">
+            <li>Cell inputs are 26px high, right-aligned. Disabled = no SKU for that size.</li>
+            <li>A wrong value turns the cell red; the line message under the table says which one. Totals skip bad values.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Copy -->
+      <section class="rms-card ds-sec" id="copy">
+        <div class="rms-card-head"><h2 class="rms-card-title">Copyable numbers</h2><span class="rms-card-meta">Spec §5.5 · nothing to write down</span></div>
+        <div class="rms-card-body ds-row" style="align-items:center">
+          <span class="rms-copy rms-copy--lg">ST-22000<button type="button" data-copy="ST-22000" aria-label="Copy ST-22000"><span data-icon="copy"></span></button></span>
+          <span class="rms-copy">ITM-120001<button type="button" data-copy="ITM-120001" aria-label="Copy ITM-120001"><span data-icon="copy"></span></button></span>
+          <span class="ds-cap">Generated style, SKU and PO numbers. Copy shows a toast. Number format is TBC (iFix format used).</span>
+        </div>
+      </section>
+
+      <!-- Bar & toast -->
+      <section class="rms-card ds-sec" id="bar">
+        <div class="rms-card-head"><h2 class="rms-card-title">Action bar &amp; toast</h2></div>
+        <div class="rms-card-body" style="display:grid;gap:var(--space-3)">
+          <div class="rms-actionbar ds-bar-demo">
+            <div class="rms-actionbar-status">Draft saved 14:32 <button class="rms-link">Discard draft</button></div>
+            <div class="rms-actionbar-right">
+              <div class="rms-issues"><span>3 to fix:</span><button>Season</button><button>#360</button><button>Lading port</button></div>
+              <button class="rms-btn rms-btn--primary">Submit &amp; approve</button>
+            </div>
+          </div>
+          <div><span class="rms-toast ds-toast-demo"><span data-icon="check"></span><span>Copied ST-22000</span></span></div>
+          <ul class="ds-rules">
+            <li>Action bar is fixed to the bottom of the screen. Status and draft on the left. Issues on the right, next to the primary button. Each issue jumps to its field.</li>
+            <li>Toasts appear bottom-right above the bar for 3 seconds.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- States -->
+      <section class="rms-card ds-sec" id="states">
+        <div class="rms-card-head"><h2 class="rms-card-title">Empty &amp; loading</h2></div>
+        <div class="rms-card-body rms-grid">
+          <div class="rms-col-6" style="border:1px solid var(--color-border);border-radius:var(--radius-md)"><div class="rms-empty"><strong>No colours yet</strong>Add colours from colour group 700 below.</div></div>
+          <div class="rms-col-6" style="display:grid;gap:10px;align-content:center;padding:var(--space-4);border:1px solid var(--color-border);border-radius:var(--radius-md)">
+            <span class="rms-skel" style="width:60%"></span><span class="rms-skel"></span><span class="rms-skel" style="width:80%"></span>
+          </div>
+          <div class="rms-col-12"><ul class="ds-rules" style="margin-top:var(--space-3)"><li>Empty states say what to do next. Skeletons only where data is fetched (future RMS 19 lookups), not for local changes.</li></ul></div>
+        </div>
+      </section>
+
+      <!-- AI -->
+      <section class="rms-card ds-sec" id="ai">
+        <div class="rms-card-head"><h2 class="rms-card-title">AI suggestion</h2><span class="rms-card-meta">Spec §5.7 · pattern for AI Audit and any AI hint · AI scope TBC</span></div>
+        <div class="rms-card-body rms-grid">
+          <div class="rms-col-6 rms-ai">
+            <div class="rms-ai-head"><span data-icon="sparkle" style="width:16px;height:16px;display:inline-flex"></span><strong>Possible duplicate colour</strong><span class="rms-badge rms-badge--warning" style="margin-left:auto">Needs review</span></div>
+            <dl>
+              <dt>What was checked</dt><dd>Colour names in group 700 against existing colours</dd>
+              <dt>Result</dt><dd>“Dusty Pink” 650 and “Dusty Rose” 660 look alike</dd>
+              <dt>Why</dt><dd>Similar names and swatches. Used together on 12 styles.</dd>
+            </dl>
+            <div class="rms-ai-foot"><button class="rms-btn rms-btn--sm rms-btn--primary">Accept</button><button class="rms-btn rms-btn--sm">Edit</button><button class="rms-btn rms-btn--sm rms-btn--ghost">Dismiss</button></div>
+          </div>
+          <div class="rms-col-6"><ul class="ds-rules">
+            <li>Always show what was checked, the result and why.</li>
+            <li>The user decides: Accept, Edit or Dismiss. The decision is logged in AI Audit.</li>
+            <li>AI output is never applied without this review step.</li>
+          </ul></div>
+        </div>
+      </section>
+
+      <!-- Batch 5 components (C-34): used by 01, 02, 08, 13, 16 -->
+      <section class="rms-card ds-sec" id="lists">
+        <div class="rms-card-head"><h2 class="rms-card-title">Stats, tabs &amp; lists</h2><span class="rms-card-meta">Home, Item Search, AI Audit, Approvals</span></div>
+        <div class="rms-card-body">
+          <a class="rms-start" href="#lists" style="margin-bottom:var(--space-4)"><span class="rms-start-icon" data-icon="plus"></span><div><strong>New style</strong><span>Start tile · the whole tile is the link</span></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <div class="rms-stats" style="--stat-cols:3">
+            <div class="rms-stat"><span class="rms-stat-label">Pending approval</span><span class="rms-stat-value">1</span><span class="rms-stat-note">POs over the approval limit</span><a class="rms-link" href="#lists">Open approvals<span data-icon="arrowRight"></span></a></div>
+            <div class="rms-stat"><span class="rms-stat-label">Accepted</span><span class="rms-stat-value">2</span><span class="rms-stat-note">Used as suggested</span></div>
+            <div class="rms-stat"><span class="rms-stat-label">AI suggestions used</span><span class="rms-stat-value">3 of 4</span><span class="rms-stat-note">Numbers in a row add up</span></div>
+          </div>
+          <div class="rms-card" style="box-shadow:none">
+            <div class="rms-tabs" role="tablist" aria-label="Example"><button type="button" role="tab" aria-selected="true">Pending approval <span class="rms-tab-count">1</span></button><button type="button" role="tab" aria-selected="false">Decided <span class="rms-tab-count">2</span></button></div>
+            <div class="rms-tools"><div class="rms-search"><span data-icon="search"></span><input class="rms-input" type="search" placeholder="Style, SKU, VPN or description" aria-label="Example search"></div></div>
+            <div class="rms-result">2 styles match<button type="button" class="rms-link">Clear</button></div>
+            <ul class="rms-feed">
+              <li><div class="rms-feed-main"><div class="rms-feed-title">PO-399912 sent for approval</div><div class="rms-feed-meta">Sample Knits Ltd. · 2,880 units · Dec 7</div></div><span class="rms-badge rms-badge--warning">Pending approval</span></li>
+              <li><div class="rms-feed-main"><div class="rms-feed-title">Style ST-21901 created</div><div class="rms-feed-meta">Sample Crew Neck Sweater · Dept 201 · Dec 7</div></div><span class="rms-badge rms-badge--success">Approved</span></li>
+            </ul>
+            <div class="rms-pager"><span>1–10 of 23</span><div class="rms-pager-nav"><button type="button" class="rms-btn rms-btn--sm" aria-disabled="true"><span data-icon="chevL"></span>Previous</button><span>Page 1 of 3</span><button type="button" class="rms-btn rms-btn--sm">Next<span data-icon="chevR"></span></button></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="rms-card ds-sec" id="tree">
+        <div class="rms-card-head"><h2 class="rms-card-title">Tree &amp; details</h2><span class="rms-card-meta">Merchandise Hierarchy</span></div>
+        <div class="rms-card-body rms-grid">
+          <div class="rms-col-4"><ul class="rms-tree" role="tree" aria-label="Example tree">
+            <li role="treeitem" aria-expanded="true"><button type="button" class="rms-tree-row" aria-expanded="true"><span data-icon="chevR"></span><span>Toppers</span><span class="rms-mono">201</span></button>
+              <ul role="group"><li role="treeitem"><button type="button" class="rms-tree-row" aria-current="true"><span class="rms-tree-leaf"></span><span>Knit tops</span><span class="rms-mono">600</span></button></li>
+              <li role="treeitem"><button type="button" class="rms-tree-row"><span class="rms-tree-leaf"></span><span>Sweaters</span><span class="rms-mono">800</span></button></li></ul></li>
+            <li role="treeitem" aria-expanded="false"><button type="button" class="rms-tree-row" aria-expanded="false"><span data-icon="chevR"></span><span>Shoes</span><span class="rms-mono">279</span></button></li>
+          </ul></div>
+          <div class="rms-col-8"><dl class="rms-kv">
+            <div><dt>Number</dt><dd><span class="rms-mono">282</span></dd></div><div><dt>Level</dt><dd>Subclass</dd></div><div><dt>Parent</dt><dd>600 Knit tops</dd></div>
+            <div><dt>Season</dt><dd>2 · F/W</dd></div><div><dt>Pre-pack PI #</dt><dd>1 · crossdock</dd></div><div><dt>Linked styles</dt><dd>2</dd></div>
+          </dl></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+<script src="assets/shell.js?v=8"></script>
+<script src="assets/data.js?v=3"></script>
+<script src="assets/datepicker.js?v=2"></script>
+<script>
+  RMS.shell({ active: 'components', crumbs: ['Design system', 'Components'] });
+  document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = RMS.icon(el.dataset.icon); });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-copy]'); if (b) RMS.copy(b.dataset.copy); });
+  const SW = [
+    ['Primary', '--color-primary'], ['Primary hover', '--color-primary-hover'], ['Accent tint', '--color-accent-tint'],
+    ['Text', '--color-text'], ['Text 2', '--color-text-2'], ['Text 3', '--color-text-3'],
+    ['Page', '--color-bg'], ['Surface 2', '--color-surface-2'], ['Border', '--color-border'],
+    ['Nav', '--nav-bg'], ['Eyebrow', '--color-eyebrow'], ['Focus', '--color-focus'],
+    ['Success', '--color-success'], ['Warning', '--color-warning'], ['Danger', '--color-danger'],
+    ['Info', '--color-info'], ['Auto', '--color-auto-tint'], ['Edited', '--color-edited-tint']
+  ];
+  function drawSwatches() {
+    const cs = getComputedStyle(document.documentElement);
+    document.getElementById('swatches').innerHTML = SW.map(([n, v]) =>
+      `<div class="ds-sw"><i style="background:var(${v})"></i><div>${n}<br><code>${v}</code><br><code>${cs.getPropertyValue(v).trim()}</code></div></div>`).join('');
+    document.querySelectorAll('[data-size]').forEach(el => { el.textContent = (cs.getPropertyValue(el.dataset.size).trim() || cs.getPropertyValue('--control-h').trim()).replace('px', '') + 'px'; }); /* live values per theme */
+  }
+  drawSwatches();
+  /* demo cell inputs follow the PO rule: whole numbers only, red + aria-invalid, line message under the table */
+  const qtyMsg = document.getElementById('qtyMsg');
+  const checkQty = () => { const bad = [...document.querySelectorAll('.ds-qty .rms-cell-input:not(:disabled)')].filter(i => { const b = i.value !== '' && !/^\d+$/.test(i.value.trim()); i.classList.toggle('is-error', b); i.setAttribute('aria-invalid', b ? 'true' : 'false'); return b; }); qtyMsg.textContent = bad.length ? bad.map(i => i.getAttribute('aria-label') + ' must be a whole number.').join(' ') : ''; };
+  document.querySelector('.ds-qty').addEventListener('input', checkQty); checkQty();
+  RMS.datepicker(document.getElementById('dDate'), {}); RMS.datepicker(document.getElementById('dDate2'), {});
+  new MutationObserver(drawSwatches).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-look'] });
+</script>
+</body>
+</html>

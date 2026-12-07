@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="brand" data-look="rms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>08 · Item Search — RMS Workspace POC</title>
+<link rel="stylesheet" href="design-system/project/tokens.css?v=3">
+<link rel="stylesheet" href="design-system/project/components/bundle.css?v=3">
+<script src="assets/theme-boot.js?v=1"></script>
+<style>
+  /* Page layout only — components live in design-system/project/components/bundle.css */
+  .is-head { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4) var(--space-5) 0; }
+  .is-head .rms-search { max-width: 420px; }
+  .is-head .rms-btn { margin-left: auto; }
+  .is-table { overflow-x: auto; }
+  .is-table td.desc { max-width: 280px; overflow: hidden; text-overflow: ellipsis; }
+</style>
+</head>
+<body>
+<div class="rms-app">
+  <aside class="rms-side" id="rms-side"></aside>
+
+  <div class="rms-main">
+    <header class="rms-top" id="rms-top"></header>
+
+    <main class="rms-content">
+      <div class="rms-page-head">
+        <div>
+          <div class="rms-eyebrow">Product Ops workspace</div>
+          <h1 class="rms-h1">Item Search</h1>
+        </div>
+      </div>
+
+      <section class="rms-card" aria-labelledby="res-t">
+        <div class="is-head">
+          <div class="rms-search"><span data-icon="search"></span><input class="rms-input" id="q" type="search" placeholder="Style, SKU, VPN or description" aria-label="Search items"></div>
+          <button type="button" class="rms-btn" id="clear">Clear filters</button>
+        </div>
+        <div class="rms-tools">
+          <div class="rms-field" data-f="fDept">
+            <div class="rms-label-row"><label class="rms-label" for="fDept">Department</label></div>
+            <select class="rms-select" id="fDept"></select>
+          </div>
+          <div class="rms-field" data-f="fCls">
+            <div class="rms-label-row"><label class="rms-label" for="fCls">Class</label></div>
+            <select class="rms-select" id="fCls"></select>
+          </div>
+          <div class="rms-field" data-f="fSub">
+            <div class="rms-label-row"><label class="rms-label" for="fSub">Subclass</label></div>
+            <select class="rms-select" id="fSub"></select>
+          </div>
+          <div class="rms-field" data-f="fSup">
+            <div class="rms-label-row"><label class="rms-label" for="fSup">Supplier</label></div>
+            <select class="rms-select" id="fSup"></select>
+          </div>
+          <div class="rms-field" data-f="fStatus">
+            <div class="rms-label-row"><label class="rms-label" for="fStatus">Status</label></div>
+            <select class="rms-select" id="fStatus"></select>
+          </div>
+          <div class="rms-field" data-f="fLevel">
+            <div class="rms-label-row"><span class="rms-label" id="lvlLbl">Item level</span></div>
+            <div class="rms-seg" role="group" aria-labelledby="lvlLbl"><button type="button" data-level="style" aria-pressed="true">Style</button><button type="button" data-level="sku" aria-pressed="false">SKU</button></div>
+          </div>
+        </div>
+        <h2 class="rms-sr" id="res-t">Results</h2>
+        <div class="rms-result" id="result" aria-live="polite"></div>
+        <div class="is-table" id="table"></div>
+        <div class="rms-pager" id="pager"></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script src="assets/shell.js?v=8"></script>
+<script src="assets/data.js?v=3"></script>
+<script src="assets/item-search.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+# Working files kept by the design team, not part of the deliverable
+_internal/
+poc/
+prototype/review/
+prototype/proposal-theme-compare/
+
+# Client files: BRD and iFix screenshots (shared privately, contain client branding)
+*.docx
+01-Product-Ops-Home.png
+02-Merchandise-Hierarchy.png
+08-Item-Search.png
+13-AI-Audit.png
+
+# Working screenshots
+c-fields.png
+c-table.png
+prototype/*.png
+
+# System and tool files
+.DS_Store
+.claude/

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="brand" data-look="rms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>13 · AI Audit — RMS Workspace POC</title>
+<link rel="stylesheet" href="design-system/project/tokens.css?v=3">
+<link rel="stylesheet" href="design-system/project/components/bundle.css?v=3">
+<script src="assets/theme-boot.js?v=1"></script>
+<style>
+  /* Page layout only — components live in design-system/project/components/bundle.css */
+  .au-head { display: flex; align-items: flex-end; gap: var(--space-3); padding: var(--space-4) var(--space-5); }
+  .au-head .rms-field { width: 180px; }
+  .au-table { overflow-x: auto; }
+  .au-table td.out { max-width: 300px; overflow: hidden; text-overflow: ellipsis; }
+  .au-detail { display: grid; grid-template-columns: 96px 1fr; gap: var(--space-2) var(--space-3); margin: 0; font-size: var(--text-sm); }
+  .au-detail dt { color: var(--color-text-3); }
+  .au-detail dd { margin: 0; }
+</style>
+</head>
+<body>
+<div class="rms-app">
+  <aside class="rms-side" id="rms-side"></aside>
+
+  <div class="rms-main">
+    <header class="rms-top" id="rms-top"></header>
+
+    <main class="rms-content">
+      <div class="rms-page-head">
+        <div>
+          <div class="rms-eyebrow">Product Ops workspace</div>
+          <h1 class="rms-h1">AI Audit</h1>
+        </div>
+      </div>
+
+      <div class="rms-stats" id="stats"></div>
+
+      <section class="rms-card" aria-labelledby="log-t">
+        <div class="rms-card-head"><h2 class="rms-card-title" id="log-t">Suggestion log</h2><span class="rms-card-meta">Every suggestion, what was checked, and what the person decided (spec §5.7)</span></div>
+        <div class="au-head">
+          <div class="rms-search"><span data-icon="search"></span><input class="rms-input" id="q" type="search" placeholder="Field, record, user or text" aria-label="Search the log"></div>
+          <div class="rms-field">
+            <div class="rms-label-row"><label class="rms-label" for="fDec">Decision</label></div>
+            <select class="rms-select" id="fDec"><option value="">All</option><option>Accepted</option><option>Edited</option><option>Dismissed</option></select>
+          </div>
+        </div>
+        <div class="rms-result" id="result" aria-live="polite"></div>
+        <div class="au-table" id="table"></div>
+        <div class="rms-pager" id="pager"></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<dialog class="rms-dialog" id="logDialog" style="width:620px" aria-labelledby="logTitle">
+  <div class="rms-dialog-head">
+    <h2 class="rms-dialog-title" id="logTitle">Suggestion</h2>
+    <button type="button" class="rms-x" data-close aria-label="Close" data-icon="x"></button>
+  </div>
+  <div class="rms-dialog-body" id="logBody"></div>
+  <div class="rms-dialog-foot"><button type="button" class="rms-btn rms-btn--primary" data-close>Close</button></div>
+</dialog>
+
+<script src="assets/shell.js?v=8"></script>
+<script src="assets/data.js?v=3"></script>
+<script src="assets/ai-audit.js?v=1"></script>
+</body>
+</html>

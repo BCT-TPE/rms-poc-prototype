@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="brand" data-look="rms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>02 · Merchandise Hierarchy — RMS Workspace POC</title>
+<link rel="stylesheet" href="design-system/project/tokens.css?v=3">
+<link rel="stylesheet" href="design-system/project/components/bundle.css?v=3">
+<script src="assets/theme-boot.js?v=1"></script>
+<style>
+  /* Page layout only — components live in design-system/project/components/bundle.css */
+  .mh-cols { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+  html .mh-cols > .rms-card + .rms-card, html[data-look] .mh-cols > .rms-card + .rms-card { margin-top: 0; }  /* side by side: no stacked-card gap */
+  .mh-tree-card { position: sticky; top: calc(var(--topbar-h) + var(--space-4)); }
+  .mh-find { padding: var(--space-4) var(--space-5) var(--space-2); }
+  .mh-find .rms-search { max-width: none; }
+  .mh-tree { max-height: calc(100vh - var(--topbar-h) - 260px); overflow-y: auto; }
+  .mh-detail .rms-card + .rms-card { margin-top: var(--space-4); }
+  .mh-rule { margin-top: var(--space-4); }
+  .mh-frame { border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; }
+</style>
+</head>
+<body>
+<div class="rms-app">
+  <aside class="rms-side" id="rms-side"></aside>
+
+  <div class="rms-main">
+    <header class="rms-top" id="rms-top"></header>
+
+    <main class="rms-content">
+      <div class="rms-page-head">
+        <div>
+          <div class="rms-eyebrow">Product Ops workspace</div>
+          <h1 class="rms-h1">Merchandise Hierarchy</h1>
+        </div>
+      </div>
+
+      <div class="mh-cols">
+        <section class="rms-card mh-tree-card" aria-labelledby="tree-t">
+          <div class="rms-card-head"><h2 class="rms-card-title" id="tree-t">Department › Class › Subclass</h2></div>
+          <div class="mh-find"><div class="rms-search"><span data-icon="search"></span><input class="rms-input" id="q" type="search" placeholder="Number or name" aria-label="Find in hierarchy"></div></div>
+          <div class="mh-tree"><ul class="rms-tree" id="tree" role="tree" aria-labelledby="tree-t"></ul></div>
+        </section>
+        <div class="mh-detail" id="detail"></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="assets/shell.js?v=8"></script>
+<script src="assets/data.js?v=3"></script>
+<script src="assets/hierarchy.js?v=1"></script>
+</body>
+</html>
