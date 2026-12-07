@@ -5,6 +5,16 @@ Newest batch first. Items marked **TBC** are waiting for Masood / Karthik.
 
 ---
 
+## 2026-12-07 · Batch 6 — Reject reasons from the BRD
+
+**Files:** `assets/data.js?v=4`, `assets/approvals.js?v=2`, `16-Approvals.html`, `GAP-LIST.md`.
+
+| # | What changed | Why |
+|---|---|---|
+| C-38 | **16 Approvals reasons:** rejecting needs one of the four BRD reasons: Over OTB limit, Unacceptable IMU, Delivery window, Date extension. Approving needs no reason; the field shows `Not needed to approve`. Removed the made-up reasons (Quantities need review, Cost needs review, Other, and the two approve reasons) and the rule that Other needs a comment. Reasons are shown by name; the BRD gives no code values. | BRD 7.5 and spec §6 list these four. Spec §7: do not invent business rules |
+
+---
+
 ## 2026-12-07 · Batch 5 — Demo flow end to end, first versions of iFix screens, English design system
 
 **Files:** new pages `01-Home.html`, `02-Merchandise-Hierarchy.html`, `08-Item-Search.html`, `13-AI-Audit.html`, `16-Approvals.html` with `assets/home.js`, `hierarchy.js`, `item-search.js`, `ai-audit.js`, `approvals.js`. Changed: `shell.js?v=8`, `data.js?v=3`, `create-style.js?v=7`, `purchase-order.js?v=10`, `14-Create-Style.html`, `15-Purchase-Order.html`, `00-Components.html`, `audit-states.json` (29 states), `design-system/project/` (`README.md`, `tokens.json`, 17 component READMEs, 8 new components, `bundle.css?v=3`). Repo files: `README.md`, `GAP-LIST.md`, `01-INVENTORY.md`, `.gitignore`.

@@ -56,7 +56,7 @@
           <div class="rms-msg"></div>
         </div>
         <div class="rms-field rms-col-6" data-f="reason">
-          <div class="rms-label-row"><label class="rms-label" for="reason">Reason code<span class="rms-req">*</span></label><span class="rms-tag rms-tag--tbc">TBC</span></div>
+          <div class="rms-label-row"><label class="rms-label" for="reason">Reason for rejecting<span class="rms-req">*</span></label></div>
           <select class="rms-select" id="reason"></select>
           <div class="rms-msg"></div>
         </div>
@@ -66,7 +66,7 @@
           <div class="rms-msg"></div>
         </div></div>`
       : `<div class="rms-alert ${cur.status === 'Rejected' ? 'rms-alert--danger' : 'rms-alert--success'} ap-form">${icon(cur.status === 'Rejected' ? 'error' : 'checkCircle')}<span>${cur.decision
-          ? `${cur.status} ${when(cur.decision.at)} · ${esc(cur.decision.reasonName)}${cur.decision.comment ? ' · ' + esc(cur.decision.comment) : ''}`
+          ? `${cur.status} ${when(cur.decision.at)}${cur.decision.reasonName ? ' · ' + esc(cur.decision.reasonName) : ''}${cur.decision.comment ? ' · ' + esc(cur.decision.comment) : ''}`
           : 'Approved within the approval limit. No secondary approval needed.'}</span></div>`}`;
     $('reviewFoot').innerHTML = pending
       ? '<button type="button" class="rms-btn" data-close>Cancel</button><button type="button" class="rms-btn rms-btn--primary" id="decideBtn">Save decision</button>'
@@ -75,14 +75,15 @@
     $('reviewDialog').showModal();
   }
   function fillReasons() {
-    const list = choice === 'Approved' ? REASONS.approve : choice === 'Rejected' ? REASONS.reject : [];
-    $('reason').innerHTML = `<option value="" disabled selected>${choice ? 'Select a reason' : 'Choose a decision first'}</option>` + list.map(([v, t]) => `<option value="${v}">${v} – ${t}</option>`).join('');
+    /* C-38: only a rejection carries a reason (BRD 7.5) */
+    const list = choice === 'Rejected' ? REASONS.reject : [];
+    $('reason').disabled = choice === 'Approved';
+    $('reason').innerHTML = `<option value="" disabled selected>${choice === 'Rejected' ? 'Select a reason' : choice === 'Approved' ? 'Not needed to approve' : 'Choose a decision first'}</option>` + list.map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
   }
   function errors() {
     const e = {};
     if (!choice) e.decision = 'Choose Approve or Reject.';
-    if (choice && !$('reason').value) e.reason = 'Select a reason code.';
-    if (choice === 'Rejected' && $('reason').value === 'OTH' && !$('comment').value.trim()) e.comment = 'Say why in a comment when the reason is Other.';
+    if (choice === 'Rejected' && !$('reason').value) e.reason = 'Select a reason for rejecting.';
     return e;
   }
   function paint() {
@@ -101,8 +102,8 @@
       tried = true; paint();
       const e = errors(), keys = Object.keys(e);
       if (keys.length) { const f = document.querySelector(`#reviewBody [data-f="${keys[0]}"]`); (f.querySelector('select, textarea, button')).focus(); return; }
-      const r = [...REASONS.approve, ...REASONS.reject].find(x => x[0] === $('reason').value);
-      REC.decide(cur.po, { status: choice, reason: r[0], reasonName: `${r[0]} – ${r[1]}`, comment: $('comment').value.trim(), at: new Date().toISOString(), by: 'Buyer · sample' });
+      const r = REASONS.reject.find(x => x[0] === $('reason').value);
+      REC.decide(cur.po, { status: choice, reason: r ? r[0] : '', reasonName: r ? r[1] : '', comment: $('comment').value.trim(), at: new Date().toISOString(), by: 'Buyer · sample' });
       $('reviewDialog').close();
       toast(`${cur.po} ${choice.toLowerCase()}. The requester is notified (simulated).`);
       render(); refreshNav();

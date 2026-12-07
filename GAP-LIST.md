@@ -65,7 +65,7 @@ Legend: ● done in the prototype · ◐ first version · ○ not done
 | AP-1 | Must | Totals and markup next to the worksheet total retail | ● | |
 | AP-2 | Must | Submit and approve in one action within the limit | ● | Limit $25,000 is sample; basis **TBC** |
 | AP-3 | Must | Over the limit: clear message, request to buyer / planner | ● | Who receives it **TBC** |
-| AP-4 | Should | Secondary approval queue with approve / reject and reason code | ◐ | 16 Approvals, first version. Approver roles and reason codes **TBC** |
+| AP-4 | Should | Secondary approval queue with approve / reject and reason code | ◐ | 16 Approvals, first version. Reject reasons are the four in BRD 7.5. Approver roles **TBC** |
 | AP-5 | Should | Buyer copy, vendor copy and pack listing as PDFs | ○ | Button shown on 15, not active. Naming convention needed |
 
 **Totals:** 29 Must — all done. 6 Should — 2 done, 1 first version, 3 not done. Plus the origin country step.
@@ -85,7 +85,7 @@ Legend: ● done in the prototype · ◐ first version · ○ not done
 | T-7 | Bulk rounding method | 15 | Largest remainder | Masood / Karthik |
 | T-8 | PO number and style / SKU number format | 14, 15 | iFix format | Masood / Karthik |
 | T-9 | Location for Canada and e-commerce orders | 15 | 42 for all | Masood / Karthik |
-| T-10 | Approver roles and AP-4 reason codes | 16 | Buyer; four reject and two approve codes | Masood / Karthik |
+| T-10 | Approver roles; reason code values for the four BRD reject reasons | 16 | Buyer; reasons shown by name only | Masood / Karthik |
 | T-11 | Where AI appears in the POC (spec §9 Q5) | 14, 13 | #360 suggestion, built on the page | Masood / Karthik |
 | T-12 | Final theme | All | Maurices RMS look, with a switch to Maurices web and iFix | Masood / Karthik |
 | T-13 | Brand font licence (Gibson) | All | Manrope | Masood / Karthik |

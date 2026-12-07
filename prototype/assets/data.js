@@ -119,8 +119,8 @@
       units: 640, cost: 14080, retail: 44736, routedTo: [], note: '', created: '2026-12-04T10:05:00Z', by: 'Jen', sample: true,
       lines: [{ style: 'ST-21903', desc: 'Sample Ankle Boot', kind: 'Pre-packs', detail: '1 pack · PI # 1', units: 640, cost: 14080, retail: 44736 }] }
   ];
-  /* AP-4 reason codes: real list TBC */
-  const REASONS = { approve: [['OK', 'Within plan'], ['EXC', 'Approved exception']], reject: [['OTB', 'Over open-to-buy'], ['QTY', 'Quantities need review'], ['CST', 'Cost needs review'], ['OTH', 'Other']] };
+  /* AP-4 reject reasons: the four named in BRD 7.5 (2026-12-07, CHANGELOG C-38). The BRD gives no reason for approving, and no codes. */
+  const REASONS = { reject: [['otb', 'Over OTB limit'], ['imu', 'Unacceptable IMU'], ['window', 'Delivery window'], ['extension', 'Date extension']] };
 
   /* AI suggestion log for 13 · AI Audit. What AI does in the POC is TBC (spec §9 Q5). */
   const SAMPLE_AI = [
