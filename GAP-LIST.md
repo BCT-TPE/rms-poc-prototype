@@ -89,7 +89,7 @@ Legend: ● done in the prototype · ◐ first version · ○ not done
 | T-11 | Where AI appears in the POC (spec §9 Q5) | 14, 13 | #360 suggestion, built on the page | Masood / Karthik |
 | T-12 | Final theme | All | Maurices RMS look, with a switch to Maurices web and iFix | Masood / Karthik |
 | T-13 | Brand font licence (Gibson) | All | Manrope | Masood / Karthik |
-| T-14 | Product name in the sidebar | All | "rms workspace · POC" | Masood / Karthik |
+| T-14 | Product name in the sidebar | All | Maurices logo + "RMS · POC" | Masood / Karthik |
 | T-15 | Who can maintain the hierarchy, and how it is approved | 02 | Read only | Masood / Karthik |
 | T-16 | Missing iFix screens (03–07, 09–12) and whether style / PO screens exist in iFix | — | New screens 14, 15, 16 | Karthik |
 

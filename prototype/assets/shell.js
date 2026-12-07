@@ -78,9 +78,8 @@
     if (side) {
       side.innerHTML = `
         <div class="rms-brand">
-          <span class="rms-brand-mark" aria-hidden="true">R</span>
-          <span class="rms-brand-name">rms workspace</span>
-          <span class="rms-brand-sub">POC</span>
+          <img class="rms-brand-logo" src="assets/brand/maurices-logo.svg" alt="maurices"><!-- C-40: official logo from maurices.com -->
+          <span class="rms-brand-sub">RMS · POC</span>
         </div>
         <nav class="rms-nav" aria-label="Main">
           ${NAV.map(n => n.group

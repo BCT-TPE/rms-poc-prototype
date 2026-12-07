@@ -4,7 +4,7 @@ A clickable HTML prototype of the Product Ops screens for the Maurices RMS Moder
 
 - **No connection** to RMS, Oracle, any API or any AI service. All data is local sample data, saved in the browser only.
 - **Desktop only:** 1440 px wide, Chrome and Edge.
-- No real Maurices logos or photos.
+- Use only the official Maurices logo (from the client or maurices.com) and brand assets that are already in the iFix screens. Do not take other logos or images from the web.
 
 ## Open it
 

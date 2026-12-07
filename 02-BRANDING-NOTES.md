@@ -1,7 +1,7 @@
 # Maurices Branding Notes — for the POC UI polish
 
 > Draft 2026-12-07 · public sources checked 2026-12-07
-> Purpose: help the refined screens *feel* aligned with Maurices without using the real logo or product photos (spec §7).
+> Purpose: help the refined screens *feel* aligned with Maurices with the official logo and without taking other images from the web (spec §7).
 
 ---
 
@@ -14,7 +14,7 @@
 | Main colours | Dark plum sidebar gradient, coral→orange gradient for active nav, crimson primary buttons | Charcoal neutrals and white; teal (`azure`) and deep teal (`spruce`) used sparingly as accents |
 | Headings | Display serif on page titles *and* card titles | Gibson (sans) for body and headings; Utopia Display serif for marketing only |
 | Shape | 8–12 px corners, soft shadows, gradients | 2–4 px corners, flat surfaces, light grey borders |
-| Logo | Real "maurices" wordmark + "m" tile | (Not to be used — spec §7) |
+| Logo | Real "maurices" wordmark + "m" tile | Official SVG from maurices.com, in the sidebar since C-40 (`prototype/assets/brand/maurices-logo.svg`) |
 | Imagery | Lifestyle photo in Home hero | Photography-led (marketing site) — not appropriate for a data-entry tool |
 
 So "polish toward the brand" could mean moving the colour system from plum/coral toward charcoal + spruce. **That is a visible change to the iFix look, so it needs agreement first (TBC with Masood / Karthik)** before it goes in the CHANGELOG.
@@ -66,7 +66,7 @@ From maurices.com CSS (Adobe Fonts):
 3. **Neutral base:** charcoal-500 for text, `#D9D9D9` borders, `#F5F5F6` panels and zebra rows. Status colours (success, warning, error) stay separate from the brand teal so "auto" and "valid" states don't get confused with brand accents.
 4. **Type:** one sans (Gibson or a stand-in) everywhere, with tabular figures for quantities and costs. Serif only for the page H1, if at all. Section labels in small spaced caps (~0.06em) give a brand echo without the display fonts.
 5. **Shape:** 2–4 px radius, flat surfaces, borders instead of shadows, no gradients. This also suits Oracle APEX's Universal Theme (spec §5.9).
-6. **Identity without the logo:** a neutral product name in lowercase (e.g. "rms workspace · poc") plus a "Sample data" tag. The lowercase style echoes the brand without copying the wordmark. Wording TBC.
+6. **Identity:** the official logo in the sidebar with "RMS · POC" next to it, plus a "Sample data" tag (C-40). Product name wording TBC (T-14).
 
 ## 5. Sources
 

@@ -119,8 +119,8 @@ Legend: ● covered · ◐ partial / reference data only · ○ not covered
 Not changes yet — candidates for the CHANGELOG once scope is confirmed.
 
 ### Cross-screen (consistency / spec conflicts)
-1. **Real Maurices wordmark and "m" logo tile** in sidebar and top bar — conflicts with spec §7 "do not use real Maurices logos". Replace with a neutral product name (e.g. "RMS Workspace · POC") — TBC wording.
-2. **Lifestyle product photo in the Home hero** — conflicts with §5.6 "no decorative imagery" and §7 "no product photos".
+1. **Real Maurices wordmark and "m" logo tile** in sidebar and top bar — conflicted with the first wording of spec §7. Since 2026-12-07, §7 allows the official logo; the sidebar shows it again (CHANGELOG C-39, C-40). Replaced earlier with a neutral product name (e.g. "RMS Workspace · POC") — TBC wording.
+2. **Lifestyle product photo in the Home hero** — conflicts with §5.6 "no decorative imagery".
 3. **Duplicate brand bar**: sidebar logo + top-bar wordmark + "Retail Orchestration" label take ~150 px of vertical space; GYAANi button wraps to a second row at 1440 px.
 4. **Spacing is not dense** (§5.6): KPI cards, list rows and table rows use large padding; Item Search shows only 10 rows per page with 70 px rows.
 5. **Display serif for all headings** (page titles, card titles) — fine for brand mood, but card-level titles in serif reduce scan speed in a data-entry tool; consider serif for page H1 only.

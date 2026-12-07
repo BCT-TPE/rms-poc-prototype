@@ -5,13 +5,15 @@ Newest batch first. Items marked **TBC** are waiting for Masood / Karthik.
 
 ---
 
-## 2026-12-07 · Batch 6 — Reject reasons from the BRD
+## 2026-12-07 · Batch 6 — Reject reasons from the BRD, Maurices logo
 
-**Files:** `assets/data.js?v=4`, `assets/approvals.js?v=2`, `16-Approvals.html`, `GAP-LIST.md`.
+**Files:** `assets/data.js?v=4`, `assets/approvals.js?v=2`, `16-Approvals.html`, `GAP-LIST.md`, `README.md`, `02-BRANDING-NOTES.md`, `01-INVENTORY.md`, `assets/shell.js?v=9`, `assets/brand/maurices-logo.svg`, `design-system/project/components/bundle.css?v=4`, every page (`?v=`).
 
 | # | What changed | Why |
 |---|---|---|
 | C-38 | **16 Approvals reasons:** rejecting needs one of the four BRD reasons: Over OTB limit, Unacceptable IMU, Delivery window, Date extension. Approving needs no reason; the field shows `Not needed to approve`. Removed the made-up reasons (Quantities need review, Cost needs review, Other, and the two approve reasons) and the rule that Other needs a comment. Reasons are shown by name; the BRD gives no code values. | BRD 7.5 and spec §6 list these four. Spec §7: do not invent business rules |
+| C-39 | **Logo rule changed:** spec §7, `README.md`, `02-BRANDING-NOTES.md` and `01-INVENTORY.md` now say: use only the official Maurices logo (from the client or maurices.com) and brand assets already in the iFix screens; do not take other logos or images from the web. | The first wording ("no real Maurices logos or product photos") was stricter than needed: Maurices is the client and the iFix screens already show its logo. The rule is there to stop images of unknown source and licence |
+| C-40 | **Maurices logo in the sidebar:** the official SVG from maurices.com (`assets/brand/maurices-logo.svg`, its own azure colour, 14px tall) replaces the "R" tile and "rms workspace", with "RMS · POC" next to it. `shell.js?v=9`, `bundle.css?v=4`; the unused `.rms-brand-mark` and `.rms-brand-name` rules are removed. Same in all three themes. | C-39. iFix uses the logo in the same place. Product name wording is still **TBC** (T-14) |
 
 ---
 
