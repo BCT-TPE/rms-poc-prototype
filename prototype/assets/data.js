@@ -84,7 +84,7 @@
   /* ------------------------------------------------------------ Batch 5 (2026-12-07): data for 01 Home, 02, 08, 13, 16
      Everything below is SAMPLE. Records the user creates in 14 / 15 are read from localStorage and shown first. */
 
-  /* Item catalogue for 08 · Item Search: the three PO sample styles plus generated sample styles.
+  /* Item catalogue for 08 · Item search: the three PO sample styles plus generated sample styles.
      Hierarchy numbers are the BRD ones from HIER; names, costs and colours are sample. */
   const CAT_NAMES = {
     112: ['Ankle Boot', 'Chelsea Boot'], 122: ['Riding Boot'], 211: ['Slide Sandal', 'Strappy Flat Sandal'], 221: ['Block Heel Sandal'],
@@ -122,7 +122,7 @@
   /* AP-4 reject reasons: the four named in BRD 7.5 (2026-12-07, CHANGELOG C-38). The BRD gives no reason for approving, and no codes. */
   const REASONS = { reject: [['otb', 'Over OTB limit'], ['imu', 'Unacceptable IMU'], ['window', 'Delivery window'], ['extension', 'Date extension']] };
 
-  /* AI suggestion log for 13 · AI Audit. What AI does in the POC is TBC (spec §9 Q5). */
+  /* AI suggestion log for 13 · AI audit. What AI does in the POC is TBC (spec §9 Q5). */
   const SAMPLE_AI = [
     { at: '2026-12-07T14:02:00Z', user: 'Jen', role: 'Product Ops Coordinator', screen: 'New style', field: '#360 Selling features', record: 'ST-21901',
       checked: 'Long description, fit, fabric type, pattern', result: 'Classic crew neck in a soft knit. Regular fit that layers over tees and under coats.', why: 'Uses the UDA values already picked, and does not repeat the style description.', decision: 'Accepted', sample: true },

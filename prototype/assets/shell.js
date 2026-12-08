@@ -34,24 +34,24 @@
 
   /* iFix navigation, kept in iFix order. "Create" group is new (CHANGELOG C-02).
      Items not built in this prototype are disabled (not hidden) so the iFix IA stays visible.
-     Batch 5 (C-33): Home, Merchandise Hierarchy, Item Search, Approvals and AI Audit are built; the Approvals count is live. */
+     Batch 5 (C-33): Home, Merchandise hierarchy, Item search, Approvals and AI audit are built; the Approvals count is live. */
   const NAV = [
     { id: 'home', label: 'Home', icon: 'home', href: '01-Home.html' },
     { group: 'Create' },
     { id: 'new-style', label: 'New style', icon: 'plus', href: '14-Create-Style.html' },
     { id: 'new-po', label: 'New purchase order', icon: 'file', href: '15-Purchase-Order.html' },
     { group: 'Maintain' },
-    { id: 'hier', label: 'Merchandise Hierarchy', icon: 'layers', href: '02-Merchandise-Hierarchy.html', sub: true },
-    { id: 'uda', label: 'UDAs & UDA Values', icon: 'tag', off: true, sub: true },
+    { id: 'hier', label: 'Merchandise hierarchy', icon: 'layers', href: '02-Merchandise-Hierarchy.html', sub: true },
+    { id: 'uda', label: 'UDAs & UDA values', icon: 'tag', off: true, sub: true },
     { id: 'diffs', label: 'Diffs', icon: 'palette', off: true, sub: true },
-    { id: 'diffg', label: 'Diff Groups & Ranges', icon: 'layers', off: true, sub: true },
+    { id: 'diffg', label: 'Diff groups & ranges', icon: 'layers', off: true, sub: true },
     { id: 'buyers', label: 'Buyers', icon: 'users', off: true, sub: true },
-    { id: 'loc', label: 'Location Traits', icon: 'pin', off: true, sub: true },
+    { id: 'loc', label: 'Location traits', icon: 'pin', off: true, sub: true },
     { group: 'Work' },
-    { id: 'search', label: 'Item Search', icon: 'search', href: '08-Item-Search.html' },
+    { id: 'search', label: 'Item search', icon: 'search', href: '08-Item-Search.html' },
     { id: 'reports', label: 'Reports', icon: 'chart', off: true },
     { id: 'approvals', label: 'Approvals', icon: 'checkCircle', href: '16-Approvals.html', count: () => window.RMS_DATA ? window.RMS_DATA.REC.pendingCount() : 0 },
-    { id: 'audit', label: 'AI Audit', icon: 'shield', href: '13-AI-Audit.html' },
+    { id: 'audit', label: 'AI audit', icon: 'shield', href: '13-AI-Audit.html' },
     { group: 'Design system' },
     { id: 'components', label: 'Components', icon: 'palette', href: '00-Components.html' }
   ];

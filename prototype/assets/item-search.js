@@ -1,9 +1,9 @@
-/* 08 · Item Search — skeleton (C-33). Read-only search of the sample catalogue plus styles created in 14.
+/* 08 · Item search — skeleton (C-33). Read-only search of the sample catalogue plus styles created in 14.
    Fixes from 01-INVENTORY §3: fits 1440 without horizontal scroll, hierarchy numbers match the BRD data,
    numbers can be copied, each active style has "Add to PO" (PP-1 / BK-1). */
 (function () {
   const { icon, shell, copy } = window.RMS;
-  shell({ active: 'search', crumbs: ['Work', 'Item Search'] });
+  shell({ active: 'search', crumbs: ['Work', 'Item search'] });
   document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = icon(el.dataset.icon); });
   const { REC, HIER, SUPPLIERS, COLOURS } = window.RMS_DATA;
   const $ = id => document.getElementById(id);

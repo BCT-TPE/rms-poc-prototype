@@ -18,7 +18,7 @@
   const read = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
 
   /* ------------------------------------------------------------ Styles (created in 14 + sample) */
-  /* Active catalogue styles from 08 · Item Search can be ordered too (C-33) */
+  /* Active catalogue styles from 08 · Item search can be ordered too (C-33) */
   const allStyles = () => [...(read(STYLES_KEY) || []), ...(window.RMS_DATA.CATALOG || SAMPLE_STYLES).filter(s => s.status === 'Active')];
   const styleOf = no => allStyles().find(s => s.style === no);
   const uniq = a => [...new Set(a)];
@@ -418,7 +418,7 @@
   function hintFor(k, base) {
     if (k === 'otbEow') return 'Saturday after Not after';
     if (k === 'location') return 'Canada / e-commerce orders: TBC';
-    if (k === 'instructions') return $('dept').value ? `Default for Dept ${$('dept').value}, editable` : 'Pick a department to load its defaults';
+    if (k === 'instructions') return $('dept').value ? `Default for dept ${$('dept').value}, editable` : 'Pick a department to load its defaults';
     return base || '';
   }
   function previewHTML(c) {

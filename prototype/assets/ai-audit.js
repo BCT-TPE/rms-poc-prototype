@@ -1,9 +1,9 @@
-/* 13 · AI Audit — skeleton (C-33). Log of AI suggestions and the person's decision.
+/* 13 · AI audit — skeleton (C-33). Log of AI suggestions and the person's decision.
    Entries come from 14 (#360 Suggest with AI) plus three sample entries. Fixes from 01-INVENTORY §3:
    the numbers add up, rows are in date order, and each row opens Checked / Result / Why / Decision. */
 (function () {
   const { icon, shell } = window.RMS;
-  shell({ active: 'audit', crumbs: ['Work', 'AI Audit'] });
+  shell({ active: 'audit', crumbs: ['Work', 'AI audit'] });
   document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = icon(el.dataset.icon); });
   const { REC } = window.RMS_DATA;
   const $ = id => document.getElementById(id);

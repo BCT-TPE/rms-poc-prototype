@@ -1,6 +1,6 @@
 # Stat
 
-A KPI card (`rms-stat`) for Home and AI Audit, in a row (`rms-stats`, `--stat-cols` sets the columns, default 4).
+A KPI card (`rms-stat`) for Home and AI audit, in a row (`rms-stats`, `--stat-cols` sets the columns, default 4).
 
 - Label `text-sm` `color-text-2`, value `text-2xl` at 600, note `text-xs` `color-text-3`, then an optional link with an arrow.
 - Cards in a row are the same height. The link sits at the bottom.

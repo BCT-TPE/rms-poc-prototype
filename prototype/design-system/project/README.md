@@ -12,7 +12,7 @@ These are the rules for the people and agents who build from it. They name token
 
 ## Content
 
-- Interface text is in English. Title Case only on buttons and navigation (`Submit & approve`, `New purchase order`); sentences and help text use sentence case.
+- Interface text is in English. Sentence case everywhere: buttons, navigation, page titles, tabs, labels and help text (`Submit & approve`, `New purchase order`, `Item search`). Only names and codes keep their capitals (Maurices, PO, SKU, AI, UDA).
 - Required fields have a red asterisk (`color-danger`). The primary button is never disabled. Pressing it marks the missing fields in red and scrolls to the first one. The action bar lists each missing item, and a toast says in one sentence how many are left.
 - Errors sit in one line directly under the field (`rms-msg`). That line is reserved from the start, so nothing below moves when an error appears.
 - Rule errors appear when the user leaves a field that has a value. Empty required fields turn red only after Submit, so tabbing through the form does not turn the page red.
@@ -80,9 +80,9 @@ Details are in each component's guide.
 - Alerts: information, warning, error and success share one shape: 8px corners, 13px text, no outline; only the background and icon colour change. Any action the user needs to take is written into the same sentence.
 - Action bar: draft status and `Discard draft` on the left; on the right, the list of missing items sits right next to the primary button. Each item is clickable and jumps to its field.
 - Dialog: the result dialog after submitting shows only the result and the copyable numbers, with the main action at the bottom right.
-- List pages (Item Search, AI Audit, Approvals): tabs for record status (`Tabs`), then one tool row with search and filters (`Search`), a result line when a search or filter is on, the table, and a pager (`Pager`). Rows that open a record show the pointer; the last column holds a small button (`Review`, `View`, `Add to PO`).
+- List pages (Item search, AI audit, Approvals): tabs for record status (`Tabs`), then one tool row with search and filters (`Search`), a result line when a search or filter is on, the table, and a pager (`Pager`). Rows that open a record show the pointer; the last column holds a small button (`Review`, `View`, `Add to PO`).
 - Home: two start tiles (`StartTile`), one row of stats (`Stat`), then drafts and recent records (`Feed`). Numbers in a stat row must add up.
-- Reference data (Merchandise Hierarchy): a tree on the left (`Tree`), details on the right (`KeyValue`). When the system derives a value from this data, an info alert names the rule and its BRD ID.
+- Reference data (Merchandise hierarchy): a tree on the left (`Tree`), details on the right (`KeyValue`). When the system derives a value from this data, an info alert names the rule and its BRD ID.
 
 ## Keyboard
 

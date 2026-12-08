@@ -358,7 +358,7 @@
   });
   /* ------------------------------------------------------------ AI suggestion for #360 (C-32 · spec §5.7)
      Sample text built from the long description and UDAs on this screen. No AI service is called.
-     Accept / Edit / Dismiss is logged for 13 · AI Audit. What AI does in the POC is TBC (spec §9 Q5). */
+     Accept / Edit / Dismiss is logged for 13 · AI audit. What AI does in the POC is TBC (spec §9 Q5). */
   function aiDraft() {
     const desc = $('longDesc').value.trim(), low = desc.toLowerCase();
     const fit = $('udaFit').value, fabric = $('udaFabric').value, pattern = $('udaPattern').value;

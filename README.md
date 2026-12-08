@@ -36,7 +36,7 @@ Screen numbers follow the iFix files; new screens start at 14. "First version" m
 1. **Home** → New style → `Fill sample worksheet` → `Suggest with AI` on #360 → Accept → `Submit & approve`.
 2. In the result dialog, `Create PO for this style` → add packs or bulk until the total is over $25,000 → `Submit for approval`.
 3. **Approvals** → Review → Approve or Reject with a reason code. The count in the navigation updates.
-4. **AI Audit** shows the suggestion and the decision from step 1.
+4. **AI audit** shows the suggestion and the decision from step 1.
 
 ## Conventions on screen
 

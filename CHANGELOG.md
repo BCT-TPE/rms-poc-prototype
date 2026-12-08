@@ -5,6 +5,19 @@ Newest batch first. Items marked **TBC** are waiting for Masood / Karthik.
 
 ---
 
+## 2026-12-08 · Batch 7 — Sentence case everywhere
+
+**Files:** `assets/shell.js?v=10`, `assets/hierarchy.js?v=2`, `assets/item-search.js?v=2`, `assets/ai-audit.js?v=2`, `assets/purchase-order.js?v=11`, `00-Components.html`, `02-Merchandise-Hierarchy.html`, `08-Item-Search.html`, `13-AI-Audit.html`, `design-system/project/README.md`, `design-system/project/components/Stat/README.md`, `README.md`, every page (`?v=`).
+
+| # | What changed | Why |
+|---|---|---|
+| C-41 | Navigation, page titles, breadcrumbs and browser tab titles now use sentence case: Merchandise hierarchy, UDAs & UDA values, Diff groups & ranges, Location traits, Item search, AI audit. Help text: "Default supplier instructions", "Default for dept". Sample product names, role titles and codes (PO, SKU, UDA, AI) keep their capitals | C. The design system review found the navigation mixed two styles, and the DS rule said "Title Case" while its own examples were sentence case. Decision: sentence case everywhere |
+| C-42 | Design system rule changed to "Sentence case everywhere … only names and codes keep their capitals" | C. Same decision; removes the contradiction |
+
+File names (`02-Merchandise-Hierarchy.html`, `08-Item-Search.html`, `13-AI-Audit.html`) and iFix screen names in `GAP-LIST.md` and `01-INVENTORY.md` are unchanged, because they refer to the iFix source files.
+
+---
+
 ## 2026-12-07 · Batch 6 — Reject reasons from the BRD, Maurices logo
 
 **Files:** `assets/data.js?v=4`, `assets/approvals.js?v=2`, `16-Approvals.html`, `GAP-LIST.md`, `README.md`, `02-BRANDING-NOTES.md`, `01-INVENTORY.md`, `assets/shell.js?v=9`, `assets/brand/maurices-logo.svg`, `design-system/project/components/bundle.css?v=4`, every page (`?v=`).

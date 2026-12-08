@@ -1,9 +1,9 @@
-/* 02 · Merchandise Hierarchy — skeleton (C-33). Read only.
+/* 02 · Merchandise hierarchy — skeleton (C-33). Read only.
    Shows where the auto values on 14 / 15 come from: season from the subclass last digit (ST-5)
    and PI # crossdock by department and class (PP-4). Hierarchy numbers are the BRD ones; names are sample. */
 (function () {
   const { icon, shell } = window.RMS;
-  shell({ active: 'hier', crumbs: ['Maintain', 'Merchandise Hierarchy'] });
+  shell({ active: 'hier', crumbs: ['Maintain', 'Merchandise hierarchy'] });
   document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = icon(el.dataset.icon); });
   const { HIER, SEASONS, DEPT_INSTRUCTIONS, piFor, REC } = window.RMS_DATA;
   const $ = id => document.getElementById(id);
@@ -50,7 +50,7 @@
           <dl class="rms-kv">${kv.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
           ${season ? `<div class="rms-alert mh-rule">${icon('info')}<span>New styles in this subclass get season <strong>${season}</strong> automatically (ST-5). The last digit of the subclass number is the season.</span></div>` : ''}
           ${pi ? `<div class="rms-alert mh-rule">${icon('info')}<span>Pre-packs in Dept ${n.d.id} class ${n.c.id} get PI # <strong>${pi}</strong> on the PO (PP-4): PI # 1 for Dept 279, and for Dept 201 / 415 classes 600, 700, 800.</span></div>` : ''}
-          ${n.lvl === 'Department' ? `<div class="rms-alert mh-rule">${icon('info')}<span>Default Supplier Instructions on POs for this department (PO-6, sample): ${esc(DEPT_INSTRUCTIONS[n.d.id] || '—')}</span></div>` : ''}
+          ${n.lvl === 'Department' ? `<div class="rms-alert mh-rule">${icon('info')}<span>Default supplier instructions on POs for this department (PO-6, sample): ${esc(DEPT_INSTRUCTIONS[n.d.id] || '—')}</span></div>` : ''}
         </div>
       </section>
       <section class="rms-card" aria-labelledby="linked-t">
@@ -58,7 +58,7 @@
         ${linked.length ? `<div class="rms-card-body"><div class="mh-frame"><table class="rms-table">
           <thead><tr><th>Style</th><th>Description</th><th>Subclass</th><th>Supplier</th><th class="num">SKUs</th></tr></thead>
           <tbody>${linked.slice(0, 8).map(s => `<tr><td><span class="rms-mono">${s.style}</span></td><td>${esc(s.desc)}</td><td><span class="rms-mono">${s.sub}</span></td><td>${esc(s.supplierName)}</td><td class="num">${s.skus.length}</td></tr>`).join('')}</tbody></table></div>
-          ${linked.length > 8 ? `<p class="rms-stat-note">Showing 8 of ${linked.length}. <a class="rms-link" href="08-Item-Search.html">Open Item Search</a></p>` : ''}</div>`
+          ${linked.length > 8 ? `<p class="rms-stat-note">Showing 8 of ${linked.length}. <a class="rms-link" href="08-Item-Search.html">Open Item search</a></p>` : ''}</div>`
           : '<div class="rms-empty"><strong>No styles yet</strong>Styles created in this subclass appear here.</div>'}
       </section>
       <div class="rms-alert rms-alert--warning mh-rule">${icon('alert')}<span>Maintenance (rename, add, deactivate) is not in this POC. Who can change the hierarchy and how it is approved is <strong>TBC</strong>.</span></div>`;
